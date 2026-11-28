@@ -1,31 +1,24 @@
-# Project Companion App
+# QRForge
 
-A QR code generator with a free guest mode and a signed-in Pro plan.
+A free, unlimited QR code generator. No sign-up, no accounts, no database —
+QR codes are generated entirely in the browser. The site is monetized through
+on-site advertising rather than subscriptions.
 
-This repo is split into two standalone projects:
-
-- [`frontend/`](frontend/) — Vite + React + TanStack Router single-page app.
-- [`backend/`](backend/) — Node.js + Express API backed by Neon Postgres (via Drizzle ORM).
+This repo is a single static site: Vite + React + TanStack Router. It builds
+to a static `dist/` folder that can be hosted anywhere (Netlify, Vercel static
+hosting, S3 + CloudFront, GitHub Pages, etc.) — no server required.
 
 ## Development
 
-You need Node.js and npm, and a [Neon](https://neon.tech) Postgres database.
-
-### Backend
-
 ```sh
-cd backend
 npm install
-cp .env.example .env   # fill in DATABASE_URL (your Neon connection string) and JWT_SECRET
-npm run db:push        # creates the tables in your Neon database
-npm run dev            # starts the API on http://localhost:4000
+npm run dev     # starts the SPA on http://localhost:5173
+npm run build   # builds the static site to dist/
 ```
 
-### Frontend
+## Advertising
 
-```sh
-cd frontend
-npm install
-cp .env.example .env   # VITE_API_URL defaults to http://localhost:4000
-npm run dev            # starts the SPA on http://localhost:5173
-```
+Ad placements are plain, hand-configured entries in
+[`src/config/config.ts`](src/config/config.ts) (`AD_SLOTS`) — add an image
+URL and link once a business is onboarded via the `/advertise` page. There's
+no ad server or third-party ad network involved.

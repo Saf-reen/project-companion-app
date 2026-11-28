@@ -33,3 +33,4 @@ dist-ssr
 .neon
 .env
 !.env.example
+src/routeTree.gen.ts
