@@ -1,4 +1,5 @@
 import { Link } from "@tanstack/react-router";
+import { SITE } from "@/config/config";
 import { Logo } from "./SiteHeader";
 
 export function SiteFooter() {
@@ -28,7 +29,7 @@ export function SiteFooter() {
         </nav>
       </div>
       <p className="pb-6 text-center text-xs text-muted-foreground">
-        © 2026 QRForge. Free to use, supported by advertising.
+        © {new Date().getFullYear()} {SITE.name}. Free to use, supported by advertising.
       </p>
     </footer>
   );

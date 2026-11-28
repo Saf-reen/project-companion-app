@@ -3,8 +3,31 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0f172a" />
+    <meta name="robots" content="index, follow" />
     <link rel="icon" href="/favicon.ico" type="image/x-icon" />
     <title>QRForge — Free QR Code Generator</title>
+    <meta
+      name="description"
+      content="Free QR code generator for links, Wi-Fi, text and WhatsApp. No sign-up, no accounts, unlimited, and codes never expire."
+    />
+    <meta property="og:site_name" content="QRForge" />
+    <meta property="og:title" content="QRForge — Free QR Code Generator" />
+    <meta
+      property="og:description"
+      content="Free QR code generator for links, Wi-Fi, text and WhatsApp. No sign-up, no accounts, unlimited, and codes never expire."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <!--
+      This is a client-rendered SPA with no server-side rendering, so social
+      previews (Slack/WhatsApp/Twitter/Facebook unfurl bots, which don't run
+      JS) always see these static tags, not a page's own per-route title/
+      description set via the router. Search engines that execute JS (e.g.
+      Googlebot) do see the per-route versions in src/routes/*.tsx. Keep
+      these in sync with SITE in src/config/config.ts, and update the og:url/
+      og:image below once a real domain and preview image exist.
+    -->
   </head>
   <body>
     <div id="root"></div>

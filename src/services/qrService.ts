@@ -1,4 +1,5 @@
 import QRCode from "qrcode";
+import jsQR from "jsqr";
 import type { PayloadResult, QrFields, QrOptions, QrType } from "@/types";
 
 const BLOCKED_SCHEME = /^(javascript|data|vbscript|file|mailto|tel|sms|ftp):/i;
@@ -7,7 +8,8 @@ export function normalizeUrl(input: string): PayloadResult {
   const raw = input.trim();
   if (!raw) return { ok: false, error: "Please enter a URL." };
   if (/\s/.test(raw)) return { ok: false, error: "URLs cannot contain spaces." };
-  if (BLOCKED_SCHEME.test(raw)) return { ok: false, error: "Only http and https links are supported." };
+  if (BLOCKED_SCHEME.test(raw))
+    return { ok: false, error: "Only http and https links are supported." };
   let candidate = raw;
   if (!/^[a-z][a-z0-9+.-]*:\/\//i.test(raw)) candidate = `https://${raw}`;
   let url: URL;
@@ -37,7 +39,8 @@ export function buildPayload(type: QrType, f: QrFields): PayloadResult {
       return normalizeUrl(f.url);
     case "text": {
       if (!f.text.trim()) return { ok: false, error: "Please enter some text." };
-      if (f.text.length > 2000) return { ok: false, error: "Text is too long (max 2000 characters)." };
+      if (f.text.length > 2000)
+        return { ok: false, error: "Text is too long (max 2000 characters)." };
       return { ok: true, payload: f.text, label: f.text.slice(0, 60) };
     }
     case "wifi": {
@@ -56,7 +59,10 @@ export function buildPayload(type: QrType, f: QrFields): PayloadResult {
       const digits = f.phone.replace(/[\s()+.-]/g, "");
       if (!digits) return { ok: false, error: "Please enter a phone number with country code." };
       if (!/^\d{8,15}$/.test(digits))
-        return { ok: false, error: "Use 8–15 digits including country code, e.g. +1 555 123 4567." };
+        return {
+          ok: false,
+          error: "Use 8–15 digits including country code, e.g. +1 555 123 4567.",
+        };
       const msg = f.message.trim();
       const payload = `https://wa.me/${digits}${msg ? `?text=${encodeURIComponent(msg)}` : ""}`;
       return { ok: true, payload, label: `WhatsApp: +${digits}` };
@@ -96,7 +102,13 @@ export function downloadSvg(svg: string, filename: string) {
 
 function luminance(hex: string) {
   const m = hex.replace("#", "");
-  const full = m.length === 3 ? m.split("").map((c) => c + c).join("") : m;
+  const full =
+    m.length === 3
+      ? m
+          .split("")
+          .map((c) => c + c)
+          .join("")
+      : m;
   const [r, g, b] = [0, 2, 4].map((i) => {
     const c = parseInt(full.slice(i, i + 2), 16) / 255;
     return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
@@ -109,11 +121,45 @@ export function contrastRatio(a: string, b: string) {
 }
 /** Scanners expect a dark module on a lighter background with decent contrast. */
 export function scanWarning(o: QrOptions): string | null {
-  if (contrastRatio(o.foreground, o.background) < 3) return "Low contrast — this code may not scan reliably.";
+  if (contrastRatio(o.foreground, o.background) < 3)
+    return "Low contrast — this code may not scan reliably.";
   if (luminance(o.foreground) > luminance(o.background))
     return "Inverted colors (light on dark) are not supported by every scanner.";
   if (o.margin < 2) return "A margin of at least 2 keeps a quiet zone for reliable scanning.";
   return null;
+}
+
+/**
+ * Decodes a rendered QR image back and checks it actually scans to the
+ * expected payload — catches cases where the code technically encoded
+ * without error but wouldn't scan in practice (e.g. a bad color/size combo).
+ */
+export async function verifyScan(dataUrl: string, expectedPayload: string): Promise<boolean> {
+  const img = new Image();
+  const loaded = new Promise<void>((resolve, reject) => {
+    img.onload = () => resolve();
+    img.onerror = () => reject(new Error("Could not load QR image for verification."));
+  });
+  img.src = dataUrl;
+  await loaded;
+
+  const canvas = document.createElement("canvas");
+  canvas.width = img.naturalWidth;
+  canvas.height = img.naturalHeight;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return false;
+  ctx.drawImage(img, 0, 0);
+  const { data, width, height } = ctx.getImageData(0, 0, canvas.width, canvas.height);
+  const result = jsQR(data, width, height);
+  return result?.data === expectedPayload;
+}
+
+/** Copies the rendered PNG to the clipboard as an image, for pasting elsewhere. */
+export async function copyImageToClipboard(dataUrl: string) {
+  if (!navigator.clipboard || typeof ClipboardItem === "undefined")
+    throw new Error("Copying images isn't supported in this browser.");
+  const blob = await (await fetch(dataUrl)).blob();
+  await navigator.clipboard.write([new ClipboardItem({ [blob.type]: blob })]);
 }
 
 export function makeId() {

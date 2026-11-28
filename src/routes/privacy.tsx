@@ -1,18 +1,13 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Container, LegalDraftNotice, PageHeader } from "@/components/layout/Page";
+import { SITE } from "@/config/config";
+import { pageMeta } from "@/lib/seo";
 
-const T = "Privacy Policy — QRForge";
-const D = "How QRForge handles your data: QR codes are generated locally in your browser.";
+const T = `Privacy Policy — ${SITE.name}`;
+const D = `How ${SITE.name} handles your data: QR codes are generated locally in your browser.`;
 
 export const Route = createFileRoute("/privacy")({
-  head: () => ({
-    meta: [
-      { title: T },
-      { name: "description", content: D },
-      { property: "og:title", content: T },
-      { property: "og:description", content: D },
-    ],
-  }),
+  head: () => pageMeta("/privacy", T, D),
   component: () => (
     <Container>
       <PageHeader title="Privacy Policy" />

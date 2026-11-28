@@ -25,7 +25,7 @@ import type {
   QrType,
   WifiSecurity,
 } from "@/types";
-import { QrDownloads, QrEmpty, QrImage } from "./QrPreview";
+import { QrDownloads, QrEmpty, QrImage, QrScanBadge } from "./QrPreview";
 
 const TYPES: { id: QrType; label: string; icon: typeof Link2 }[] = [
   { id: "url", label: "URL", icon: Link2 },
@@ -296,6 +296,7 @@ export function QrGenerator() {
               <p className="truncate text-xs text-muted-foreground" title={shown.payload}>
                 Encodes: {shown.payload}
               </p>
+              <QrScanBadge payload={shown.payload} options={options} />
               <QrDownloads payload={shown.payload} options={options} name={`qr-${shown.type}`} />
             </div>
           ) : (

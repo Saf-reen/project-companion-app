@@ -13,6 +13,7 @@ import { SiteFooter } from "@/components/layout/SiteFooter";
 import { Toaster } from "@/components/ui/sonner";
 import { PopupAd } from "@/components/ads/PopupAd";
 import { StickyAdBar } from "@/components/ads/StickyAdBar";
+import { SITE } from "@/config/config";
 
 function NotFoundComponent() {
   return (
@@ -71,23 +72,44 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
   );
 }
 
+const ROOT_TITLE = `${SITE.name} — Free QR Code Generator`;
+
+const WEBSITE_JSON_LD = {
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  name: SITE.name,
+  url: SITE.url,
+  description: SITE.description,
+  applicationCategory: "UtilitiesApplication",
+  operatingSystem: "Any",
+  offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+};
+
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: () => ({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "QRForge — Free QR Code Generator" },
-      { name: "description", content: "Create scannable QR codes for links, text, Wi-Fi and WhatsApp." },
-      { property: "og:title", content: "QRForge — Free QR Code Generator" },
-      { property: "og:description", content: "Create scannable QR codes for links, text, Wi-Fi and WhatsApp." },
+      { name: "theme-color", content: "#0f172a" },
+      { title: ROOT_TITLE },
+      { name: "description", content: SITE.description },
+      { name: "robots", content: "index, follow" },
+      { property: "og:site_name", content: SITE.name },
+      { property: "og:title", content: ROOT_TITLE },
+      { property: "og:description", content: SITE.description },
       { property: "og:type", content: "website" },
+      { property: "og:image", content: `${SITE.url}${SITE.ogImage}` },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Lovable" },
+      ...(SITE.twitterHandle ? [{ name: "twitter:site", content: SITE.twitterHandle }] : []),
+      { "script:ld+json": WEBSITE_JSON_LD },
     ],
     links: [
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Figtree:wght@400;500;600;700&display=swap" },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Figtree:wght@400;500;600;700&display=swap",
+      },
       { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
     ],
   }),

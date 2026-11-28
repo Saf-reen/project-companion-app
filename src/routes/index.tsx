@@ -1,11 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import {
-  Infinity as InfinityIcon,
-  Palette,
-  ShieldCheck,
-  Smartphone,
-  Zap,
-} from "lucide-react";
+import { Infinity as InfinityIcon, Palette, ShieldCheck, Smartphone, Zap } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { AdSlot } from "@/components/ads/AdSlot";
 import { QrGenerator } from "@/components/qr/QrGenerator";
@@ -15,24 +9,12 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
+import { SITE } from "@/config/config";
+import { pageMeta } from "@/lib/seo";
 
-const TITLE = "QRForge — Free QR Code Generator That Never Expires";
+const TITLE = `${SITE.name} — Free QR Code Generator That Never Expires`;
 const DESC =
   "Make scannable QR codes for links, Wi-Fi, text and WhatsApp in seconds. Completely free, no sign-up needed.";
-
-export const Route = createFileRoute("/")({
-  head: () => ({
-    meta: [
-      { title: TITLE },
-      { name: "description", content: DESC },
-      { property: "og:title", content: TITLE },
-      { property: "og:description", content: DESC },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
-  component: Home,
-});
 
 const FEATURES = [
   {
@@ -82,6 +64,28 @@ const FAQ: [string, string][] = [
   ],
 ];
 
+const FAQ_JSON_LD = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: FAQ.map(([question, answer]) => ({
+    "@type": "Question",
+    name: question,
+    acceptedAnswer: { "@type": "Answer", text: answer },
+  })),
+};
+
+export const Route = createFileRoute("/")({
+  head: () => {
+    const base = pageMeta("/", TITLE, DESC);
+    // Cast needed: TanStack Router's runtime supports a `"script:ld+json"`
+    // meta entry (see its headContentUtils), but the type for non-root
+    // routes' head() doesn't model it.
+    const faqMeta = { "script:ld+json": FAQ_JSON_LD } as unknown as (typeof base.meta)[number];
+    return { ...base, meta: [...base.meta, faqMeta] };
+  },
+  component: Home,
+});
+
 function Home() {
   return (
     <main>
@@ -117,7 +121,7 @@ function Home() {
         <AdSlot slot="home-below-generator" className="my-10" />
 
         <section className="py-10">
-          <h2 className="text-3xl font-bold">Why QRForge</h2>
+          <h2 className="text-3xl font-bold">Why {SITE.name}</h2>
           <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {FEATURES.map((f) => (
               <div key={f.title} className="rounded-xl border bg-card p-5">
@@ -159,7 +163,9 @@ function Home() {
         <section className="pb-20">
           <div className="flex flex-col items-start justify-between gap-6 rounded-3xl bg-primary p-10 text-primary-foreground md:flex-row md:items-center">
             <div>
-              <h2 className="font-display text-3xl font-bold">Run a business? Reach our visitors.</h2>
+              <h2 className="font-display text-3xl font-bold">
+                Run a business? Reach our visitors.
+              </h2>
               <p className="mt-2 opacity-90">
                 We run on-site advertising for businesses — get in touch to feature your ad here.
               </p>

@@ -6,20 +6,14 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { CONTACT_EMAIL } from "@/config/config";
+import { CONTACT_EMAIL, SITE } from "@/config/config";
+import { pageMeta } from "@/lib/seo";
 
-const T = "Contact — QRForge";
-const D = "Get in touch with the QRForge team about QR codes, advertising or partnerships.";
+const T = `Contact — ${SITE.name}`;
+const D = `Get in touch with the ${SITE.name} team about QR codes, advertising or partnerships.`;
 
 export const Route = createFileRoute("/contact")({
-  head: () => ({
-    meta: [
-      { title: T },
-      { name: "description", content: D },
-      { property: "og:title", content: T },
-      { property: "og:description", content: D },
-    ],
-  }),
+  head: () => pageMeta("/contact", T, D),
   component: ContactPage,
 });
 
@@ -34,7 +28,7 @@ function ContactPage() {
 
   const submit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const subject = encodeURIComponent(`Message from ${name || "the QRForge website"}`);
+    const subject = encodeURIComponent(`Message from ${name || `the ${SITE.name} website`}`);
     const body = encodeURIComponent(`${message}\n\n— ${name} (${email})`);
     window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
   };

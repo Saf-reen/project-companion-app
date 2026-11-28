@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { Menu, QrCode, X } from "lucide-react";
 import { useState } from "react";
+import { SITE } from "@/config/config";
 
 const NAV = [
   { to: "/advertise", label: "Advertise" },
@@ -13,7 +14,7 @@ export function Logo() {
       <span className="grid h-8 w-8 place-items-center rounded-lg bg-primary text-primary-foreground">
         <QrCode className="h-5 w-5" />
       </span>
-      QRForge
+      {SITE.name}
     </Link>
   );
 }

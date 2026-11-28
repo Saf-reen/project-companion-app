@@ -7,21 +7,14 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { ADVERTISE_EMAIL } from "@/config/config";
+import { ADVERTISE_EMAIL, SITE } from "@/config/config";
+import { pageMeta } from "@/lib/seo";
 
-const T = "Advertise with Us — QRForge";
-const D =
-  "Put your business in front of people generating and scanning QR codes. Get in touch to run an ad on QRForge.";
+const T = `Advertise with Us — ${SITE.name}`;
+const D = `Put your business in front of people generating and scanning QR codes. Get in touch to run an ad on ${SITE.name}.`;
 
 export const Route = createFileRoute("/advertise")({
-  head: () => ({
-    meta: [
-      { title: T },
-      { name: "description", content: D },
-      { property: "og:title", content: T },
-      { property: "og:description", content: D },
-    ],
-  }),
+  head: () => pageMeta("/advertise", T, D),
   component: AdvertisePage,
 });
 
@@ -62,7 +55,7 @@ function AdvertisePage() {
     <Container>
       <PageHeader
         title="Advertise with us"
-        subtitle="QRForge is free for everyone to use. We keep it that way by running a small number of ads for real businesses — all contact happens right here on the site, not over the phone."
+        subtitle={`${SITE.name} is free for everyone to use. We keep it that way by running a small number of ads for real businesses — all contact happens right here on the site, not over the phone.`}
       />
 
       <div className="grid gap-10 lg:grid-cols-[1fr_380px]">

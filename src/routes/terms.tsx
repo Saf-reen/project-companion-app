@@ -1,26 +1,21 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Container, LegalDraftNotice, PageHeader } from "@/components/layout/Page";
+import { SITE } from "@/config/config";
+import { pageMeta } from "@/lib/seo";
 
-const T = "Terms of Service — QRForge";
-const D = "The terms that apply when you use the QRForge QR code generator.";
+const T = `Terms of Service — ${SITE.name}`;
+const D = `The terms that apply when you use the ${SITE.name} QR code generator.`;
 
 export const Route = createFileRoute("/terms")({
-  head: () => ({
-    meta: [
-      { title: T },
-      { name: "description", content: D },
-      { property: "og:title", content: T },
-      { property: "og:description", content: D },
-    ],
-  }),
+  head: () => pageMeta("/terms", T, D),
   component: () => (
     <Container>
       <PageHeader title="Terms of Service" />
       <LegalDraftNotice />
       <ol className="max-w-3xl list-decimal space-y-4 pl-5 text-muted-foreground">
         <li>
-          QRForge is free to use, with no limit on the number of QR codes you generate. Static codes
-          you have created remain yours and do not expire.
+          {SITE.name} is free to use, with no limit on the number of QR codes you generate. Static
+          codes you have created remain yours and do not expire.
         </li>
         <li>
           You are responsible for the content you encode. Do not create codes linking to illegal,

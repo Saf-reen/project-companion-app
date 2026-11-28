@@ -1,8 +1,23 @@
-import { Download, FileCode, QrCode } from "lucide-react";
+import {
+  AlertTriangle,
+  CheckCircle2,
+  Clipboard,
+  Download,
+  FileCode,
+  Loader2,
+  QrCode,
+} from "lucide-react";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
-import { downloadDataUrl, downloadSvg, renderPngDataUrl, renderSvg } from "@/services/qrService";
+import {
+  copyImageToClipboard,
+  downloadDataUrl,
+  downloadSvg,
+  renderPngDataUrl,
+  renderSvg,
+  verifyScan,
+} from "@/services/qrService";
 import type { QrOptions } from "@/types";
 
 export function QrImage({
@@ -54,6 +69,14 @@ export function QrDownloads({
       toast.error("Could not export SVG.");
     }
   };
+  const copy = async () => {
+    try {
+      await copyImageToClipboard(await renderPngDataUrl(payload, options));
+      toast.success("QR code image copied");
+    } catch (e) {
+      toast.error(e instanceof Error ? e.message : "Could not copy the image.");
+    }
+  };
   return (
     <div className="flex flex-wrap gap-2">
       <Button onClick={png}>
@@ -62,7 +85,46 @@ export function QrDownloads({
       <Button variant="outline" onClick={svg}>
         <FileCode /> Download SVG
       </Button>
+      <Button variant="outline" onClick={copy}>
+        <Clipboard /> Copy image
+      </Button>
     </div>
+  );
+}
+
+/** Decodes the rendered QR back and reports whether it actually scans. */
+export function QrScanBadge({ payload, options }: { payload: string; options: QrOptions }) {
+  const [status, setStatus] = useState<"checking" | "ok" | "fail">("checking");
+
+  useEffect(() => {
+    let alive = true;
+    setStatus("checking");
+    renderPngDataUrl(payload, options)
+      .then((dataUrl) => verifyScan(dataUrl, payload))
+      .then((ok) => alive && setStatus(ok ? "ok" : "fail"))
+      .catch(() => alive && setStatus("fail"));
+    return () => {
+      alive = false;
+    };
+  }, [payload, options]);
+
+  if (status === "checking")
+    return (
+      <p className="flex items-center gap-1.5 text-xs text-muted-foreground">
+        <Loader2 className="h-3.5 w-3.5 animate-spin" /> Verifying it scans…
+      </p>
+    );
+  if (status === "ok")
+    return (
+      <p className="flex items-center gap-1.5 text-xs font-medium text-emerald-600 dark:text-emerald-400">
+        <CheckCircle2 className="h-3.5 w-3.5" /> Verified scannable
+      </p>
+    );
+  return (
+    <p className="flex items-center gap-1.5 text-xs font-medium text-destructive">
+      <AlertTriangle className="h-3.5 w-3.5" /> Couldn't verify this scans — try adjusting colors,
+      size or margin.
+    </p>
   );
 }
 
