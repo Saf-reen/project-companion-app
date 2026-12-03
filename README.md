@@ -1,4 +1,4 @@
-# QRForge
+# QRL
 
 A free, unlimited QR code generator. No sign-up, no accounts, no database —
 QR codes are generated entirely in the browser. The site is monetized through

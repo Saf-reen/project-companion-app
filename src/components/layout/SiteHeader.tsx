@@ -11,10 +11,11 @@ const NAV = [
 export function Logo() {
   return (
     <Link to="/" className="flex items-center gap-2 font-display text-lg font-bold">
-      <span className="grid h-8 w-8 place-items-center rounded-lg bg-primary text-primary-foreground">
-        <QrCode className="h-5 w-5" />
+      <span className="grid h-14 w-14 place-items-center rounded-lg bg-primary text-primary-foreground">
+        {/* <QrCode className="h-5 w-5" /> */}
+        <img src="/logo.jpeg" alt="" className="h-12 w-auto" />
       </span>
-      {SITE.name}
+      {/* {SITE.name} */}
     </Link>
   );
 }
