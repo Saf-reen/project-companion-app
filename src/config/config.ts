@@ -13,7 +13,7 @@ export const SITE = {
   name: "QRL",
   url:
     (import.meta.env["VITE_SITE_URL"] as string | undefined)?.replace(/\/+$/, "") ||
-    "https://example.com",
+    "https://qrlpro.com",
   description:
     "Free QR code generator for links, Wi-Fi, text and WhatsApp. No sign-up, no accounts, unlimited, and codes never expire.",
   /** 1200x630 social preview image. Add public/og-image.png and this becomes real; until then it 404s harmlessly. */

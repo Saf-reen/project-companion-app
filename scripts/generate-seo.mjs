@@ -12,14 +12,14 @@ import { dirname, resolve } from "node:path";
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const publicDir = resolve(__dirname, "../public");
 
-const siteUrl = (process.env.SITE_URL || process.env.VITE_SITE_URL || "https://example.com").replace(
+const siteUrl = (process.env.SITE_URL || process.env.VITE_SITE_URL || "https://qrlpro.com").replace(
   /\/+$/,
   "",
 );
 
-if (siteUrl === "https://example.com") {
+if (siteUrl === "https://qrlpro.com") {
   console.warn(
-    "[generate-seo] No SITE_URL set — writing robots.txt/sitemap.xml with the https://example.com placeholder. " +
+    "[generate-seo] No SITE_URL set — writing robots.txt/sitemap.xml with the https://qrlpro.com placeholder. " +
       "Set SITE_URL once a real domain exists.",
   );
 }

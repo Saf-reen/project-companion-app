@@ -17,7 +17,7 @@ describe("payloads", () => {
   it("normalizes bare domains to https", () => {
     expect(normalizeUrl("example.com")).toMatchObject({
       ok: true,
-      payload: "https://example.com/",
+      payload: "https://qrlpro.com/",
     });
   });
   it("rejects unsupported schemes", () => {

@@ -66,7 +66,7 @@ neon deploy
 export default defineConfig({
   dataApi: {
     authProvider: "external",
-    jwksUrl: "https://example.com/.well-known/jwks.json",
+    jwksUrl: "https://qrlpro.com/.well-known/jwks.json",
   },
 });
 ```
