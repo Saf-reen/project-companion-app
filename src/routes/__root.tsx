@@ -14,6 +14,7 @@ import { Toaster } from "@/components/ui/sonner";
 import { PopupAd } from "@/components/ads/PopupAd";
 import { StickyAdBar } from "@/components/ads/StickyAdBar";
 import { SITE } from "@/config/config";
+import { HOME_TITLE } from "@/lib/seo";
 
 function NotFoundComponent() {
   return (
@@ -72,7 +73,7 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
   );
 }
 
-const ROOT_TITLE = `${SITE.name} — Free QR Code Generator`;
+const ROOT_TITLE = HOME_TITLE;
 
 const WEBSITE_JSON_LD = {
   "@context": "https://schema.org",
@@ -104,13 +105,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { "script:ld+json": WEBSITE_JSON_LD },
     ],
     links: [
-      { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      {
-        rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Figtree:wght@400;500;600;700&display=swap",
-      },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "icon", href: "/favicon.ico", sizes: "48x48" },
+      { rel: "icon", href: "/icon-192.png", type: "image/png", sizes: "192x192" },
+      { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
     ],
   }),
   component: RootComponent,

@@ -1,12 +1,14 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Mail } from "lucide-react";
 import { useState, type FormEvent } from "react";
+import { toast } from "sonner";
 import { Container, PageHeader } from "@/components/layout/Page";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { CONTACT_EMAIL, SITE } from "@/config/config";
+import { CONTACT_EMAIL, FORM_ENDPOINT, SITE } from "@/config/config";
+import { submitForm } from "@/lib/forms";
 import { pageMeta } from "@/lib/seo";
 
 const T = `Contact — ${SITE.name}`;
@@ -26,11 +28,27 @@ function ContactPage() {
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
 
-  const submit = (e: FormEvent<HTMLFormElement>) => {
+  const [sending, setSending] = useState(false);
+
+  const submit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const subject = encodeURIComponent(`Message from ${name || `the ${SITE.name} website`}`);
-    const body = encodeURIComponent(`${message}\n\n— ${name} (${email})`);
-    window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
+    const subject = `Message from ${name || `the ${SITE.name} website`}`;
+    const body = `${message}\n\n— ${name} (${email})`;
+    const mailto = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    setSending(true);
+    try {
+      const mode = await submitForm({ name, email, message, _subject: subject }, mailto);
+      if (mode === "sent") {
+        toast.success("Message sent. Thank you!");
+        setName("");
+        setEmail("");
+        setMessage("");
+      }
+    } catch {
+      toast.error(`Couldn't send that. Please email ${CONTACT_EMAIL} directly.`);
+    } finally {
+      setSending(false);
+    }
   };
 
   return (
@@ -72,12 +90,13 @@ function ContactPage() {
             required
           />
         </div>
-        <Button type="submit">
-          <Mail /> Open email to send
+        <Button type="submit" disabled={sending}>
+          <Mail /> {FORM_ENDPOINT ? (sending ? "Sending…" : "Send message") : "Open email to send"}
         </Button>
         <p className="text-xs text-muted-foreground">
-          This opens your email app with the message filled in — nothing is sent from this page or
-          stored anywhere.
+          {FORM_ENDPOINT
+            ? "Your message is emailed to our team. We only use your details to reply to you."
+            : "This opens your email app with the message filled in — nothing is sent from this page or stored anywhere."}
         </p>
       </form>
     </Container>

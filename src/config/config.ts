@@ -4,10 +4,10 @@ import type { QrOptions } from "@/types";
  * Site identity, used everywhere a brand name/URL is needed (page titles,
  * Open Graph tags, JSON-LD, sitemap, robots.txt).
  *
- * "QRL" and the example.com URL below are placeholders — there is no
- * final name or domain yet. Rename here (and set VITE_SITE_URL once a
- * domain is bought) and it propagates everywhere; nothing else in the app
- * should hardcode the brand name or a site URL.
+ * The brand name (QRL) and domain (qrlpro.com) live here. Change them here
+ * (and set VITE_SITE_URL in your host's environment settings) and they
+ * propagate everywhere; nothing else in the app should hardcode the brand
+ * name or a site URL.
  */
 export const SITE = {
   name: "QRL",
@@ -15,8 +15,8 @@ export const SITE = {
     (import.meta.env["VITE_SITE_URL"] as string | undefined)?.replace(/\/+$/, "") ||
     "https://qrlpro.com",
   description:
-    "Free QR code generator for links, Wi-Fi, text and WhatsApp. No sign-up, no accounts, unlimited, and codes never expire.",
-  /** 1200x630 social preview image. Add public/og-image.png and this becomes real; until then it 404s harmlessly. */
+    "Create free QR codes for links, Wi-Fi, text and WhatsApp in seconds. No sign-up, no watermark, unlimited — and your codes never expire.",
+  /** 1200x630 social preview image, stored at public/og-image.png. */
   ogImage: "/og-image.png",
   /** Set once a social account exists, e.g. "@QRL". Left unset for now. */
   twitterHandle: undefined as string | undefined,
@@ -25,6 +25,16 @@ export const SITE = {
 /** Contact address for advertising and general inquiries. Shown on the site; no backend involved. */
 export const ADVERTISE_EMAIL = "quickresponselink@gmail.com";
 export const CONTACT_EMAIL = "quickresponselink@gmail.com";
+
+/**
+ * Optional form service for the Contact and Advertise forms (e.g. a Formspree
+ * endpoint such as https://formspree.io/f/xxxxxxx). When empty, the forms fall
+ * back to opening the visitor's email app. Set VITE_FORM_ENDPOINT in your host's
+ * environment settings. Web3Forms also needs VITE_FORM_ACCESS_KEY.
+ */
+export const FORM_ENDPOINT = (import.meta.env["VITE_FORM_ENDPOINT"] as string | undefined) || "";
+export const FORM_ACCESS_KEY =
+  (import.meta.env["VITE_FORM_ACCESS_KEY"] as string | undefined) || "";
 
 export interface AdSlotContent {
   /** Image shown for the ad. Leave unset to show the placeholder. */

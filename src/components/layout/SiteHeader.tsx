@@ -1,9 +1,10 @@
 import { Link } from "@tanstack/react-router";
-import { Menu, QrCode, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { useState } from "react";
 import { SITE } from "@/config/config";
 
 const NAV = [
+  { to: "/about", label: "About" },
   { to: "/advertise", label: "Advertise" },
   { to: "/contact", label: "Contact" },
 ] as const;
@@ -11,11 +12,8 @@ const NAV = [
 export function Logo() {
   return (
     <Link to="/" className="flex items-center gap-2 font-display text-lg font-bold">
-      <span className="grid h-14 w-14 place-items-center rounded-lg bg-primary text-primary-foreground">
-        {/* <QrCode className="h-5 w-5" /> */}
-        <img src="/logo.jpeg" alt="" className="h-12 w-auto" />
-      </span>
-      {/* {SITE.name} */}
+      <img src="/logo.png" alt="" width={40} height={40} className="h-10 w-10 rounded-lg" />
+      <span>{SITE.name}</span>
     </Link>
   );
 }
@@ -38,7 +36,12 @@ export function SiteHeader() {
             </Link>
           ))}
         </nav>
-        <button className="md:hidden" aria-label="Toggle menu" onClick={() => setOpen(!open)}>
+        <button
+          className="md:hidden"
+          aria-label="Toggle menu"
+          aria-expanded={open}
+          onClick={() => setOpen(!open)}
+        >
           {open ? <X /> : <Menu />}
         </button>
       </div>

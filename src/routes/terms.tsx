@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Container, LegalDraftNotice, PageHeader } from "@/components/layout/Page";
+import { Container, PageHeader } from "@/components/layout/Page";
 import { SITE } from "@/config/config";
 import { pageMeta } from "@/lib/seo";
 
@@ -11,7 +11,7 @@ export const Route = createFileRoute("/terms")({
   component: () => (
     <Container>
       <PageHeader title="Terms of Service" />
-      <LegalDraftNotice />
+      <p className="mb-6 text-sm text-muted-foreground">Last updated: December 2026</p>
       <ol className="max-w-3xl list-decimal space-y-4 pl-5 text-muted-foreground">
         <li>
           {SITE.name} is free to use, with no limit on the number of QR codes you generate. Static

@@ -1,0 +1,112 @@
+import { Link } from "@tanstack/react-router";
+import { Container, PageHeader } from "@/components/layout/Page";
+import { QrGenerator } from "@/components/qr/QrGenerator";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
+import { Button } from "@/components/ui/button";
+import { GENERATOR_PAGES, GUIDE_PAGES } from "@/config/pages";
+import type { QrType } from "@/types";
+
+export interface SeoSection {
+  heading: string;
+  paragraphs: string[];
+}
+
+/**
+ * A search-friendly page: one H1, optional ready-to-use generator, text sections,
+ * FAQ and links to related pages. Each page lives in its own route file and only
+ * supplies content.
+ */
+export function SeoPage({
+  path,
+  h1,
+  intro,
+  initialType,
+  sections,
+  faq,
+}: {
+  path: string;
+  h1: string;
+  intro: string;
+  initialType?: QrType;
+  sections: SeoSection[];
+  faq?: [string, string][];
+}) {
+  return (
+    <Container>
+      <PageHeader title={h1} subtitle={intro} />
+
+      {initialType && (
+        <div className="mb-12 rounded-2xl border bg-surface p-4 md:p-6">
+          <QrGenerator initialType={initialType} />
+        </div>
+      )}
+
+      <article className="max-w-3xl space-y-8">
+        {sections.map((s) => (
+          <section key={s.heading}>
+            <h2 className="text-2xl font-bold">{s.heading}</h2>
+            {s.paragraphs.map((p, i) => (
+              <p key={i} className="mt-3 text-muted-foreground">
+                {p}
+              </p>
+            ))}
+          </section>
+        ))}
+      </article>
+
+      {faq && faq.length > 0 && (
+        <section className="mt-12 max-w-3xl">
+          <h2 className="text-2xl font-bold">Frequently asked questions</h2>
+          <Accordion type="single" collapsible className="mt-4">
+            {faq.map(([q, a]) => (
+              <AccordionItem key={q} value={q}>
+                <AccordionTrigger className="text-left">{q}</AccordionTrigger>
+                <AccordionContent className="text-muted-foreground">{a}</AccordionContent>
+              </AccordionItem>
+            ))}
+          </Accordion>
+        </section>
+      )}
+
+      <nav aria-label="Related pages" className="mt-14 grid gap-8 border-t pt-8 sm:grid-cols-2">
+        <div>
+          <h2 className="font-semibold">More QR code tools</h2>
+          <ul className="mt-3 space-y-2 text-sm">
+            {GENERATOR_PAGES.filter((p) => p.to !== path).map((p) => (
+              <li key={p.to}>
+                <Link to={p.to} className="text-muted-foreground underline hover:text-foreground">
+                  {p.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <h2 className="font-semibold">Guides</h2>
+          <ul className="mt-3 space-y-2 text-sm">
+            {GUIDE_PAGES.filter((p) => p.to !== path).map((p) => (
+              <li key={p.to}>
+                <Link to={p.to} className="text-muted-foreground underline hover:text-foreground">
+                  {p.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </nav>
+
+      {!initialType && (
+        <div className="mt-10">
+          <Button asChild size="lg">
+            <Link to="/">Make a free QR code</Link>
+          </Button>
+        </div>
+      )}
+    </Container>
+  );
+}

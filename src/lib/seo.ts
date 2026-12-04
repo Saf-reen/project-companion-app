@@ -6,6 +6,9 @@ import { SITE } from "@/config/config";
  * consistent and gives them a single place to update once a real domain
  * and brand name are set (see SITE in config.ts).
  */
+/** Title for the home page and the root fallback. Keep in sync with index.html. */
+export const HOME_TITLE = `Free QR Code Generator — No Sign-Up, Never Expires | ${SITE.name}`;
+
 export function pageMeta(
   path: string,
   title: string,

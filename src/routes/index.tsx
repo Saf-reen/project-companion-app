@@ -10,11 +10,11 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { SITE } from "@/config/config";
-import { pageMeta } from "@/lib/seo";
+import { GENERATOR_PAGES, GUIDE_PAGES } from "@/config/pages";
+import { HOME_TITLE, pageMeta } from "@/lib/seo";
 
-const TITLE = `${SITE.name} — Free QR Code Generator That Never Expires`;
-const DESC =
-  "Make scannable QR codes for links, Wi-Fi, text and WhatsApp in seconds. Completely free, no sign-up needed.";
+const TITLE = HOME_TITLE;
+const DESC = SITE.description;
 
 const FEATURES = [
   {
@@ -62,6 +62,18 @@ const FAQ: [string, string][] = [
     "Is this really free?",
     "Yes. The site is supported by advertising rather than subscriptions, so the generator itself stays free with no catch.",
   ],
+  [
+    "What can I put in a QR code?",
+    "This site makes codes for web links, plain text, Wi-Fi network details and WhatsApp chats.",
+  ],
+  [
+    "Can I print the QR codes I make?",
+    "Yes. Download the SVG for sharp printing at any size, or a PNG for screens and documents. Test the printed code with a phone before ordering a large batch.",
+  ],
+  [
+    "Are the codes safe to use?",
+    "Codes made here are static and contain only what you type, with no tracking and no redirect through our servers.",
+  ],
 ];
 
 const FAQ_JSON_LD = {
@@ -95,7 +107,7 @@ function Home() {
           never expire
         </p>
         <h1 className="mx-auto max-w-3xl font-display text-5xl font-bold leading-tight md:text-6xl">
-          QR codes that just work. Forever.
+          Free QR code generator that just works. Forever.
         </h1>
         <p className="mx-auto mt-4 max-w-xl text-lg text-muted-foreground">
           Create unlimited codes with no sign-up and no account. Links, Wi-Fi, text and WhatsApp —
@@ -131,6 +143,33 @@ function Home() {
               </div>
             ))}
           </div>
+        </section>
+
+        <section className="py-10">
+          <h2 className="text-3xl font-bold">Make the right QR code</h2>
+          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {GENERATOR_PAGES.map((p) => (
+              <Link
+                key={p.to}
+                to={p.to}
+                className="rounded-xl border bg-card p-5 transition-colors hover:border-primary"
+              >
+                <h3 className="font-semibold">{p.label}</h3>
+                <p className="mt-1 text-sm text-muted-foreground">{p.desc}</p>
+              </Link>
+            ))}
+          </div>
+          <p className="mt-6 text-sm text-muted-foreground">
+            New to QR codes? Read:{" "}
+            {GUIDE_PAGES.map((g, i) => (
+              <span key={g.to}>
+                {i > 0 && " · "}
+                <Link to={g.to} className="underline hover:text-foreground">
+                  {g.label}
+                </Link>
+              </span>
+            ))}
+          </p>
         </section>
 
         <section className="py-10">

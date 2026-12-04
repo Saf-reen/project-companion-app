@@ -1,13 +1,15 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Mail, MousePointerClick, ShieldCheck, Users } from "lucide-react";
 import { useState, type FormEvent } from "react";
+import { toast } from "sonner";
 import { AdSlot } from "@/components/ads/AdSlot";
 import { Container, PageHeader } from "@/components/layout/Page";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { ADVERTISE_EMAIL, SITE } from "@/config/config";
+import { ADVERTISE_EMAIL, FORM_ENDPOINT, SITE } from "@/config/config";
+import { submitForm } from "@/lib/forms";
 import { pageMeta } from "@/lib/seo";
 
 const T = `Advertise with Us — ${SITE.name}`;
@@ -42,13 +44,28 @@ function AdvertisePage() {
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
 
-  const submit = (e: FormEvent<HTMLFormElement>) => {
+  const [sending, setSending] = useState(false);
+
+  const submit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const subject = encodeURIComponent(`Advertising inquiry — ${business || name}`);
-    const body = encodeURIComponent(
-      `${message}\n\nBusiness: ${business}\nContact: ${name} (${email})`,
-    );
-    window.location.href = `mailto:${ADVERTISE_EMAIL}?subject=${subject}&body=${body}`;
+    const subject = `Advertising inquiry — ${business || name}`;
+    const body = `${message}\n\nBusiness: ${business}\nContact: ${name} (${email})`;
+    const mailto = `mailto:${ADVERTISE_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    setSending(true);
+    try {
+      const mode = await submitForm({ name, business, email, message, _subject: subject }, mailto);
+      if (mode === "sent") {
+        toast.success("Thanks! We'll get back to you soon.");
+        setName("");
+        setBusiness("");
+        setEmail("");
+        setMessage("");
+      }
+    } catch {
+      toast.error(`Couldn't send that. Please email ${ADVERTISE_EMAIL} directly.`);
+    } finally {
+      setSending(false);
+    }
   };
 
   return (
@@ -125,12 +142,14 @@ function AdvertisePage() {
                   required
                 />
               </div>
-              <Button type="submit">
-                <Mail /> Open email to send
+              <Button type="submit" disabled={sending}>
+                <Mail />{" "}
+                {FORM_ENDPOINT ? (sending ? "Sending…" : "Send inquiry") : "Open email to send"}
               </Button>
               <p className="text-xs text-muted-foreground">
-                This opens your email app with the message filled in, addressed to {ADVERTISE_EMAIL}
-                .
+                {FORM_ENDPOINT
+                  ? `Your inquiry is emailed to our team at ${ADVERTISE_EMAIL}.`
+                  : `This opens your email app with the message filled in, addressed to ${ADVERTISE_EMAIL}.`}
               </p>
             </form>
           </section>

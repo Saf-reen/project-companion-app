@@ -1,0 +1,3 @@
+# Netlify: send every page to the app so refreshing /privacy etc. works.
+# Cloudflare Pages: delete this file (single-page apps work there by default).
+/*  /index.html  200
