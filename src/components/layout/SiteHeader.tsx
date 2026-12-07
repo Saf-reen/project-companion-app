@@ -12,7 +12,13 @@ const NAV = [
 export function Logo() {
   return (
     <Link to="/" className="flex items-center gap-2 font-display text-lg font-bold">
-      <img src="/logo.png" alt="" width={40} height={40} className="h-10 w-10 rounded-lg" />
+      <img
+        src="/logo.png"
+        alt={`${SITE.name} logo`}
+        width={40}
+        height={40}
+        className="h-10 w-10 rounded-lg"
+      />
       <span>{SITE.name}</span>
     </Link>
   );

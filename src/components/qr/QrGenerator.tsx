@@ -344,7 +344,7 @@ export function QrGenerator({ initialType = "url" }: { initialType?: QrType }) {
 
       <div className="space-y-4 lg:sticky lg:top-20 lg:self-start">
         <div className="rounded-2xl border bg-card p-5 shadow-sm">
-          <h3 className="mb-3 text-sm font-semibold text-muted-foreground">Live preview</h3>
+          <h2 className="mb-3 text-sm font-semibold text-muted-foreground">Live preview</h2>
           {shown ? (
             <div className="space-y-4">
               <QrImage
@@ -371,7 +371,7 @@ export function QrGenerator({ initialType = "url" }: { initialType?: QrType }) {
         </div>
         {session.length > 1 && (
           <div className="rounded-2xl border bg-card p-4">
-            <h3 className="mb-2 text-sm font-semibold">This session</h3>
+            <h2 className="mb-2 text-sm font-semibold">This session</h2>
             <ul className="space-y-2">
               {session.map((s) => (
                 <li key={s.id}>

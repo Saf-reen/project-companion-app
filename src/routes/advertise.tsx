@@ -81,7 +81,7 @@ function AdvertisePage() {
             {POINTS.map((p) => (
               <div key={p.title} className="rounded-xl border bg-card p-5">
                 <p.icon className="h-6 w-6 text-primary" />
-                <h3 className="mt-3 font-semibold">{p.title}</h3>
+                <h2 className="mt-3 font-semibold">{p.title}</h2>
                 <p className="mt-1 text-sm text-muted-foreground">{p.text}</p>
               </div>
             ))}

@@ -7,7 +7,7 @@ import { SITE } from "@/config/config";
  * and brand name are set (see SITE in config.ts).
  */
 /** Title for the home page and the root fallback. Keep in sync with index.html. */
-export const HOME_TITLE = `Free QR Code Generator Online — No Sign-Up, Never Expires | ${SITE.name}`;
+export const HOME_TITLE = `Free QR Code Generator Online — No Sign-Up, Unlimited | ${SITE.name}`;
 
 export function pageMeta(
   path: string,
