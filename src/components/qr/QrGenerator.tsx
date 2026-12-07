@@ -363,6 +363,14 @@ export function QrGenerator({ initialType = "url" }: { initialType?: QrType }) {
                 options={effectiveOptions}
                 logo={logo}
                 name={`qr-${shown.type}`}
+                {...(shown.type === "wifi" && type === "wifi"
+                  ? {
+                      wifiSign: {
+                        ssid: fields.ssid,
+                        ...(fields.security !== "nopass" ? { password: fields.password } : {}),
+                      },
+                    }
+                  : {})}
               />
             </div>
           ) : (

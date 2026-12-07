@@ -7,6 +7,7 @@ import {
   Loader2,
   Printer,
   QrCode,
+  Wifi,
 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
@@ -16,6 +17,7 @@ import {
   downloadSvg,
   printImage,
   printReadiness,
+  printWifiSign,
   renderPng,
   renderSvg,
   saveFile,
@@ -56,11 +58,14 @@ export function QrDownloads({
   options,
   name,
   logo,
+  wifiSign,
 }: {
   payload: string;
   options: QrOptions;
   name: string;
   logo?: string | null;
+  /** Network name (and optional password) to offer a printable "Scan to join our Wi-Fi" sign for. */
+  wifiSign?: { ssid: string; password?: string };
 }) {
   const png = async () => {
     try {
@@ -91,6 +96,14 @@ export function QrDownloads({
       toast.error(e instanceof Error ? e.message : "Could not open the print window.");
     }
   };
+  const printSign = () => {
+    if (!wifiSign) return;
+    try {
+      printWifiSign(() => renderPng(payload, options, logo), wifiSign.ssid, wifiSign.password);
+    } catch (e) {
+      toast.error(e instanceof Error ? e.message : "Could not open the print window.");
+    }
+  };
   return (
     <div className="space-y-1.5">
       <div className="flex flex-wrap gap-2">
@@ -103,6 +116,11 @@ export function QrDownloads({
         <Button variant="outline" onClick={print}>
           <Printer /> Print
         </Button>
+        {wifiSign && (
+          <Button variant="outline" onClick={printSign}>
+            <Wifi /> Print Wi-Fi sign
+          </Button>
+        )}
         <Button variant="outline" onClick={copy}>
           <Clipboard /> Copy image
         </Button>

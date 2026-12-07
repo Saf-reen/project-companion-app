@@ -21,6 +21,9 @@ export function SiteFooter() {
           <Link to="/advertise" className="hover:text-foreground">
             Advertise
           </Link>
+          <Link to="/how-we-make-money" className="hover:text-foreground">
+            How we make money
+          </Link>
           <Link to="/privacy" className="hover:text-foreground">
             Privacy Policy
           </Link>

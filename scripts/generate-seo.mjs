@@ -39,6 +39,7 @@ const ROUTES = [
   "/qr-code-safety",
   "/about",
   "/advertise",
+  "/how-we-make-money",
   "/contact",
   "/privacy",
   "/terms",

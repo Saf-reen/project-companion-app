@@ -237,6 +237,63 @@ export function printImage(renderDataUrl: () => Promise<string>) {
     });
 }
 
+/**
+ * Opens a print-ready A4 "Scan to join our Wi-Fi" sign: the network name, the
+ * code, and a line for the password if the network has one. Same
+ * synchronous-window-open approach as printImage, for the same reason.
+ */
+export function printWifiSign(
+  renderDataUrl: () => Promise<string>,
+  ssid: string,
+  password?: string,
+) {
+  const win = window.open("", "_blank", "width=480,height=640");
+  if (!win) throw new Error("Please allow pop-ups to print the sign.");
+  win.document.write(
+    "<!DOCTYPE html><html><head><title>Wi-Fi sign</title><style>" +
+      "@page{size:A4;margin:2cm;}" +
+      "html,body{margin:0;height:100%;}" +
+      "body{display:flex;align-items:center;justify-content:center;font-family:system-ui,sans-serif;}" +
+      ".sign{display:flex;flex-direction:column;align-items:center;gap:28px;text-align:center;}" +
+      "h1{font-size:42px;margin:0;}" +
+      "img{width:320px;height:320px;}" +
+      ".ssid{font-size:28px;font-weight:600;margin:0;}" +
+      ".pw{font-size:18px;color:#555;margin:0;}" +
+      "</style></head><body><div class=\"sign\"><p style='font:14px sans-serif;color:#666'>Preparing…</p></div></body></html>",
+  );
+  win.document.close();
+  renderDataUrl()
+    .then((dataUrl) => {
+      const sign = win.document.querySelector(".sign");
+      if (!sign) return;
+      const img = win.document.createElement("img");
+      img.alt = "Wi-Fi QR code";
+      img.onload = () => {
+        win.focus();
+        win.print();
+      };
+      img.src = dataUrl;
+
+      const heading = win.document.createElement("h1");
+      heading.textContent = "Scan to join our Wi-Fi";
+      const ssidLine = win.document.createElement("p");
+      ssidLine.className = "ssid";
+      ssidLine.textContent = ssid;
+      sign.replaceChildren(heading, img, ssidLine);
+
+      if (password) {
+        const pwLine = win.document.createElement("p");
+        pwLine.className = "pw";
+        pwLine.textContent = `Password: ${password}`;
+        sign.appendChild(pwLine);
+      }
+    })
+    .catch(() => {
+      const sign = win.document.querySelector(".sign");
+      if (sign) sign.textContent = "Could not generate the sign to print.";
+    });
+}
+
 function luminance(hex: string) {
   const m = hex.replace("#", "");
   const full =

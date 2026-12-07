@@ -146,6 +146,33 @@ function Home() {
         </section>
 
         <section className="py-10">
+          <div className="grid gap-8 rounded-3xl border bg-card p-8 md:grid-cols-[1fr_auto] md:items-center">
+            <div>
+              <h2 className="flex items-center gap-2 text-3xl font-bold">
+                <InfinityIcon className="h-8 w-8 text-primary" /> Your code never expires
+              </h2>
+              <p className="mt-3 max-w-2xl text-muted-foreground">
+                Some QR services generate a short link that redirects through their own servers.
+                Stop paying, or they shut down, and every code you printed stops working — even on
+                signs and packaging you can't easily replace.
+              </p>
+              <p className="mt-3 max-w-2xl text-muted-foreground">
+                Codes made here encode your content directly, with nothing in between. There's no
+                subscription to lapse and no server that has to stay online, so a code you make
+                today will still scan in ten years.{" "}
+                <Link to="/how-we-make-money" className="underline hover:text-foreground">
+                  See how we make money
+                </Link>
+                .
+              </p>
+            </div>
+            <Button asChild size="lg" variant="outline">
+              <a href="#generator">Make a code that lasts</a>
+            </Button>
+          </div>
+        </section>
+
+        <section className="py-10">
           <h2 className="text-3xl font-bold">Make the right QR code</h2>
           <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {GENERATOR_PAGES.map((p) => (
