@@ -3,9 +3,9 @@ import { SeoPage, type SeoSection } from "@/components/seo/SeoPage";
 import { SITE } from "@/config/config";
 import { pageMeta } from "@/lib/seo";
 
-const TITLE = `Free WhatsApp QR Code Generator — No Sign-Up | ${SITE.name}`;
+const TITLE = `Free WhatsApp QR Code Generator Online — No Sign-Up | ${SITE.name}`;
 const DESC =
-  "Create a WhatsApp QR code that opens a chat with you or your business, with an optional pre-filled message. Free, no sign-up.";
+  "Create a WhatsApp QR code online that opens a chat with you or your business, with an optional pre-filled message. Free, no sign-up.";
 
 export const Route = createFileRoute("/whatsapp-qr-code-generator")({
   head: () => pageMeta("/whatsapp-qr-code-generator", TITLE, DESC),

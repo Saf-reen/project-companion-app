@@ -3,9 +3,9 @@ import { SeoPage, type SeoSection } from "@/components/seo/SeoPage";
 import { SITE } from "@/config/config";
 import { pageMeta } from "@/lib/seo";
 
-const TITLE = `Free Text to QR Code Generator — No Sign-Up | ${SITE.name}`;
+const TITLE = `Free Text to QR Code Generator Online — No Sign-Up | ${SITE.name}`;
 const DESC =
-  "Turn any text into a QR code. Free, no sign-up, generated in your browser so your text stays private.";
+  "Turn any plain text or message into a QR code online. Free, no sign-up, generated in your browser so your text stays private.";
 
 export const Route = createFileRoute("/text-qr-code-generator")({
   head: () => pageMeta("/text-qr-code-generator", TITLE, DESC),

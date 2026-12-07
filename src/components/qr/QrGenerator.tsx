@@ -1,5 +1,14 @@
-import { AlertCircle, Link2, MessageCircle, Type, Wifi } from "lucide-react";
-import { useState, type FormEvent } from "react";
+import {
+  AlertCircle,
+  Image as ImageIcon,
+  Link2,
+  MessageCircle,
+  Type,
+  Upload,
+  Wifi,
+  X,
+} from "lucide-react";
+import { useEffect, useState, type FormEvent } from "react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -25,7 +34,7 @@ import type {
   QrType,
   WifiSecurity,
 } from "@/types";
-import { QrDownloads, QrEmpty, QrImage, QrScanBadge } from "./QrPreview";
+import { QrDownloads, QrEmpty, QrImage, QrPrintBadge, QrScanBadge } from "./QrPreview";
 
 const TYPES: { id: QrType; label: string; icon: typeof Link2 }[] = [
   { id: "url", label: "URL", icon: Link2 },
@@ -45,14 +54,22 @@ const EMPTY: QrFields = {
   message: "",
 };
 
-export function QrGenerator() {
-  const [type, setType] = useState<QrType>("url");
+export function QrGenerator({ initialType = "url" }: { initialType?: QrType }) {
+  const [type, setType] = useState<QrType>(initialType);
   const [fields, setFields] = useState<QrFields>(EMPTY);
   const [options, setOptions] = useState<QrOptions>(DEFAULT_QR_OPTIONS);
   const [error, setError] = useState<string | null>(null);
   const [current, setCurrent] = useState<GeneratedQr | null>(null);
   const [session, setSession] = useState<GeneratedQr[]>([]);
   const [busy, setBusy] = useState(false);
+  const [logo, setLogo] = useState<string | null>(null);
+
+  const onLogoFile = (file: File) => {
+    const reader = new FileReader();
+    reader.onload = () => setLogo(reader.result as string);
+    reader.onerror = () => toast.error("Could not read that image.");
+    reader.readAsDataURL(file);
+  };
 
   const set = <K extends keyof QrFields>(k: K, v: QrFields[K]) => {
     setFields((f) => ({ ...f, [k]: v }));
@@ -87,7 +104,10 @@ export function QrGenerator() {
   }
 
   const warning = scanWarning(options);
-  const shown = current ? { ...current, options } : null;
+  // A logo covering the center needs extra redundancy to still scan, so force
+  // the highest error-correction level while one is attached.
+  const effectiveOptions: QrOptions = logo ? { ...options, errorCorrection: "H" } : options;
+  const shown = current ? { ...current, options: effectiveOptions } : null;
 
   return (
     <div className="grid gap-6 lg:grid-cols-[1fr_380px]">
@@ -231,6 +251,7 @@ export function QrGenerator() {
             <div className="space-y-2">
               <Label>Size: {options.size}px</Label>
               <Slider
+                aria-label="Size"
                 min={128}
                 max={1024}
                 step={32}
@@ -241,6 +262,7 @@ export function QrGenerator() {
             <div className="space-y-2">
               <Label>Margin: {options.margin} modules</Label>
               <Slider
+                aria-label="Margin"
                 min={0}
                 max={10}
                 step={1}
@@ -250,8 +272,9 @@ export function QrGenerator() {
             </div>
             <Field id="ecl" label="Error correction">
               <Select
-                value={options.errorCorrection}
+                value={logo ? "H" : options.errorCorrection}
                 onValueChange={(v) => opt("errorCorrection", v as ErrorCorrection)}
+                disabled={!!logo}
               >
                 <SelectTrigger id="ecl">
                   <SelectValue />
@@ -274,6 +297,42 @@ export function QrGenerator() {
                 Reset style
               </Button>
             </div>
+            <div className="space-y-2 sm:col-span-2">
+              <Label>Logo (optional)</Label>
+              <div className="flex items-center gap-3">
+                {logo ? (
+                  <img src={logo} alt="" className="h-10 w-10 rounded border object-contain" />
+                ) : (
+                  <div className="flex h-10 w-10 items-center justify-center rounded border text-muted-foreground">
+                    <ImageIcon className="h-4 w-4" />
+                  </div>
+                )}
+                <label className="inline-flex cursor-pointer items-center gap-2 rounded-md border px-3 py-1.5 text-sm hover:bg-accent">
+                  <Upload className="h-4 w-4" /> {logo ? "Change" : "Upload"}
+                  <input
+                    type="file"
+                    accept="image/*"
+                    className="hidden"
+                    onChange={(e) => {
+                      const f = e.target.files?.[0];
+                      if (f) onLogoFile(f);
+                      e.target.value = "";
+                    }}
+                  />
+                </label>
+                {logo && (
+                  <Button type="button" variant="ghost" size="sm" onClick={() => setLogo(null)}>
+                    <X className="h-4 w-4" /> Remove
+                  </Button>
+                )}
+              </div>
+              {logo && (
+                <p className="text-xs text-muted-foreground">
+                  Error correction is raised to High automatically, and the result is re-verified,
+                  so the code still scans with the logo covering the center.
+                </p>
+              )}
+            </div>
           </div>
           {warning && <p className="mt-3 text-sm text-destructive">{warning}</p>}
         </details>
@@ -290,14 +349,21 @@ export function QrGenerator() {
             <div className="space-y-4">
               <QrImage
                 payload={shown.payload}
-                options={options}
+                options={effectiveOptions}
+                logo={logo}
                 className="aspect-square w-full rounded-lg border"
               />
               <p className="truncate text-xs text-muted-foreground" title={shown.payload}>
                 Encodes: {shown.payload}
               </p>
-              <QrScanBadge payload={shown.payload} options={options} />
-              <QrDownloads payload={shown.payload} options={options} name={`qr-${shown.type}`} />
+              <QrScanBadge payload={shown.payload} options={effectiveOptions} logo={logo} />
+              <QrPrintBadge options={effectiveOptions} />
+              <QrDownloads
+                payload={shown.payload}
+                options={effectiveOptions}
+                logo={logo}
+                name={`qr-${shown.type}`}
+              />
             </div>
           ) : (
             <QrEmpty />
@@ -350,6 +416,10 @@ function ColorField({
   value: string;
   onChange: (v: string) => void;
 }) {
+  // Keep what the person is typing separately, so partial values like "#2e6" can be edited.
+  const [draft, setDraft] = useState(value);
+  useEffect(() => setDraft(value), [value]);
+
   return (
     <div className="space-y-1.5">
       <Label htmlFor={id}>{label}</Label>
@@ -362,12 +432,12 @@ function ColorField({
           className="h-9 w-12 cursor-pointer rounded border bg-transparent"
         />
         <Input
-          value={value}
-          onChange={(e) =>
-            /^#[0-9a-f]{0,6}$/i.test(e.target.value) && e.target.value.length === 7
-              ? onChange(e.target.value)
-              : undefined
-          }
+          value={draft}
+          maxLength={7}
+          onChange={(e) => {
+            setDraft(e.target.value);
+            if (/^#[0-9a-f]{6}$/i.test(e.target.value)) onChange(e.target.value);
+          }}
           aria-label={`${label} hex`}
         />
       </div>

@@ -8,11 +8,13 @@
 > `frontend/` or `backend/` subfolder.
 
 ## Project layout
-- This repo *is* the app: Vite + React + TanStack Router SPA. There is no
+
+- This repo _is_ the app: Vite + React + TanStack Router SPA. There is no
   backend, no server-side rendering, and nothing to deploy besides the
   static `dist/` build output.
 
 ## Architecture rules
+
 - The QR generator is fully client-side: content is encoded directly into the
   QR image in the browser and never leaves the device. There is no usage
   limit, no plan tiers and no account system — everything is free and

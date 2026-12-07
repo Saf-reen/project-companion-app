@@ -86,6 +86,79 @@ export function renderSvg(payload: string, o: QrOptions) {
   return QRCode.toString(payload, { ...qrOpts(o), type: "svg" });
 }
 
+function loadImage(src: string): Promise<HTMLImageElement> {
+  const img = new Image();
+  const loaded = new Promise<HTMLImageElement>((resolve, reject) => {
+    img.onload = () => resolve(img);
+    img.onerror = () => reject(new Error("Could not load that image."));
+  });
+  img.src = src;
+  return loaded;
+}
+
+function roundRectPath(
+  ctx: CanvasRenderingContext2D,
+  x: number,
+  y: number,
+  w: number,
+  h: number,
+  r: number,
+) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.lineTo(x + w - r, y);
+  ctx.arcTo(x + w, y, x + w, y + r, r);
+  ctx.lineTo(x + w, y + h - r);
+  ctx.arcTo(x + w, y + h, x + w - r, y + h, r);
+  ctx.lineTo(x + r, y + h);
+  ctx.arcTo(x, y + h, x, y + h - r, r);
+  ctx.lineTo(x, y + r);
+  ctx.arcTo(x, y, x + r, y, r);
+  ctx.closePath();
+}
+
+/**
+ * Renders the QR code with a logo over its center, on a rounded tile in the
+ * background color so the logo's own edges don't read as stray modules.
+ * Callers should force a high error-correction level (see QrGenerator)
+ * before calling this, and re-verify the result with verifyScan — covering
+ * the center only scans reliably with enough redundancy, and that depends
+ * on how much the payload already uses.
+ */
+export async function renderPngWithLogo(
+  payload: string,
+  o: QrOptions,
+  logoDataUrl: string,
+): Promise<string> {
+  const canvas = document.createElement("canvas");
+  await QRCode.toCanvas(canvas, payload, qrOpts(o));
+  const ctx = canvas.getContext("2d");
+  if (!ctx) throw new Error("Could not render the QR code.");
+
+  const logo = await loadImage(logoDataUrl);
+  const box = canvas.width * 0.24;
+  const x = (canvas.width - box) / 2;
+  const y = (canvas.height - box) / 2;
+  const pad = box * 0.1;
+
+  ctx.fillStyle = o.background;
+  roundRectPath(ctx, x, y, box, box, box * 0.15);
+  ctx.fill();
+
+  const logoSize = box - pad * 2;
+  const scale = Math.min(logoSize / logo.width, logoSize / logo.height);
+  const w = logo.width * scale;
+  const h = logo.height * scale;
+  ctx.drawImage(logo, x + (box - w) / 2, y + (box - h) / 2, w, h);
+
+  return canvas.toDataURL("image/png");
+}
+
+/** Renders the PNG, with a logo overlay when one is provided. */
+export function renderPng(payload: string, o: QrOptions, logoDataUrl?: string | null) {
+  return logoDataUrl ? renderPngWithLogo(payload, o, logoDataUrl) : renderPngDataUrl(payload, o);
+}
+
 export function downloadDataUrl(dataUrl: string, filename: string) {
   const a = document.createElement("a");
   a.href = dataUrl;
@@ -94,10 +167,74 @@ export function downloadDataUrl(dataUrl: string, filename: string) {
   a.click();
   a.remove();
 }
-export function downloadSvg(svg: string, filename: string) {
+
+function isIOS(): boolean {
+  if (typeof navigator === "undefined") return false;
+  const ua = navigator.userAgent;
+  return /iPad|iPhone|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+}
+
+/**
+ * Saves a generated file to the device. Every iOS browser (they're all
+ * WebKit under the hood) ignores the `download` attribute for data: and
+ * blob: URLs — tapping the link just opens the file instead of saving it.
+ * There, route through the native share sheet instead, which offers "Save
+ * Image" / "Save to Files". Elsewhere the plain <a download> click works
+ * fine and stays snappier, so leave it alone.
+ */
+export async function saveFile(dataUrl: string, filename: string, mime: string) {
+  if (isIOS() && typeof navigator.share === "function") {
+    try {
+      const blob = await (await fetch(dataUrl)).blob();
+      const file = new File([blob], filename, { type: mime });
+      if (navigator.canShare?.({ files: [file] })) {
+        await navigator.share({ files: [file] });
+        return;
+      }
+    } catch (e) {
+      if (e instanceof Error && e.name === "AbortError") return;
+    }
+  }
+  downloadDataUrl(dataUrl, filename);
+}
+
+export async function downloadSvg(svg: string, filename: string) {
   const url = URL.createObjectURL(new Blob([svg], { type: "image/svg+xml" }));
-  downloadDataUrl(url, filename);
+  await saveFile(url, filename, "image/svg+xml");
   setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+/**
+ * Opens a print-only window with just the QR image. Opens the window
+ * synchronously (before the image is rendered) so the browser still
+ * recognizes it as a direct result of the click — rendering the PNG is
+ * async, and awaiting first would make Safari treat a later window.open as
+ * a popup and block it.
+ */
+export function printImage(renderDataUrl: () => Promise<string>) {
+  const win = window.open("", "_blank", "width=480,height=640");
+  if (!win) throw new Error("Please allow pop-ups to print the QR code.");
+  win.document.write(
+    "<!DOCTYPE html><html><head><title>Print QR code</title><style>" +
+      "html,body{margin:0;display:flex;align-items:center;justify-content:center;min-height:100vh;}" +
+      "img{max-width:90vw;max-height:90vh;}" +
+      "</style></head><body><p style='font:14px sans-serif;color:#666'>Preparing…</p></body></html>",
+  );
+  win.document.close();
+  renderDataUrl()
+    .then((dataUrl) => {
+      const img = win.document.createElement("img");
+      img.alt = "QR code";
+      img.onload = () => {
+        win.focus();
+        win.print();
+      };
+      img.src = dataUrl;
+      win.document.body.replaceChildren(img);
+    })
+    .catch(() => {
+      win.document.body.textContent = "Could not generate the QR code to print.";
+    });
 }
 
 function luminance(hex: string) {
@@ -119,39 +256,69 @@ export function contrastRatio(a: string, b: string) {
   const [l1, l2] = [luminance(a), luminance(b)].sort((x, y) => y - x) as [number, number];
   return (l1 + 0.05) / (l2 + 0.05);
 }
+export interface PrintReadiness {
+  ready: boolean;
+  issues: string[];
+}
+
+/**
+ * Checks the things that make a printed code hard to scan: low contrast,
+ * inverted colors, too thin a quiet zone, or a pixel size too small to
+ * reproduce cleanly at print resolution.
+ */
+export function printReadiness(o: QrOptions): PrintReadiness {
+  const issues: string[] = [];
+  if (o.size < 300)
+    issues.push(
+      "Size is on the small side — use at least 300px (512px+ is safer) before printing.",
+    );
+  if (contrastRatio(o.foreground, o.background) < 3)
+    issues.push("Low contrast — this code may not scan reliably.");
+  if (luminance(o.foreground) > luminance(o.background))
+    issues.push("Inverted colors (light on dark) are not supported by every scanner.");
+  if (o.margin < 2) issues.push("A margin of at least 2 keeps a quiet zone for reliable scanning.");
+  return { ready: issues.length === 0, issues };
+}
+
 /** Scanners expect a dark module on a lighter background with decent contrast. */
 export function scanWarning(o: QrOptions): string | null {
-  if (contrastRatio(o.foreground, o.background) < 3)
-    return "Low contrast — this code may not scan reliably.";
-  if (luminance(o.foreground) > luminance(o.background))
-    return "Inverted colors (light on dark) are not supported by every scanner.";
-  if (o.margin < 2) return "A margin of at least 2 keeps a quiet zone for reliable scanning.";
-  return null;
+  return printReadiness(o).issues[0] ?? null;
+}
+
+/** Decodes a flat RGBA buffer (e.g. a canvas frame) for a QR code, if any. */
+export function decodeImageData(
+  data: Uint8ClampedArray,
+  width: number,
+  height: number,
+): string | null {
+  return jsQR(data, width, height)?.data ?? null;
+}
+
+/** Decodes any image — a data:/blob: URL or a remote one — for a QR code, if any. */
+export async function decodeImageSource(src: string): Promise<string | null> {
+  const img = await loadImage(src);
+  const canvas = document.createElement("canvas");
+  canvas.width = img.naturalWidth;
+  canvas.height = img.naturalHeight;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return null;
+  ctx.drawImage(img, 0, 0);
+  const { data, width, height } = ctx.getImageData(0, 0, canvas.width, canvas.height);
+  return decodeImageData(data, width, height);
 }
 
 /**
  * Decodes a rendered QR image back and checks it actually scans to the
  * expected payload — catches cases where the code technically encoded
- * without error but wouldn't scan in practice (e.g. a bad color/size combo).
+ * without error but wouldn't scan in practice (e.g. a bad color/size combo,
+ * or a logo covering too much of the code).
  */
 export async function verifyScan(dataUrl: string, expectedPayload: string): Promise<boolean> {
-  const img = new Image();
-  const loaded = new Promise<void>((resolve, reject) => {
-    img.onload = () => resolve();
-    img.onerror = () => reject(new Error("Could not load QR image for verification."));
-  });
-  img.src = dataUrl;
-  await loaded;
-
-  const canvas = document.createElement("canvas");
-  canvas.width = img.naturalWidth;
-  canvas.height = img.naturalHeight;
-  const ctx = canvas.getContext("2d");
-  if (!ctx) return false;
-  ctx.drawImage(img, 0, 0);
-  const { data, width, height } = ctx.getImageData(0, 0, canvas.width, canvas.height);
-  const result = jsQR(data, width, height);
-  return result?.data === expectedPayload;
+  try {
+    return (await decodeImageSource(dataUrl)) === expectedPayload;
+  } catch {
+    return false;
+  }
 }
 
 /** Copies the rendered PNG to the clipboard as an image, for pasting elsewhere. */

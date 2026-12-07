@@ -1,7 +1,8 @@
 // Regenerates public/robots.txt and public/sitemap.xml before every build.
 // Run automatically by `npm run build` (see package.json).
 //
-// SITE_URL falls back to https://qrlpro.com. To use another domain (for
+// SITE_URL falls back to https://www.qrlpro.com (the canonical domain —
+// qrlpro.com without www redirects to it). To use another domain (for
 // example on a staging site), set SITE_URL (and VITE_SITE_URL, used by the
 // app itself — see src/config/config.ts) in the deploy environment.
 import { writeFileSync } from "node:fs";
@@ -11,14 +12,15 @@ import { dirname, resolve } from "node:path";
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const publicDir = resolve(__dirname, "../public");
 
-const siteUrl = (process.env.SITE_URL || process.env.VITE_SITE_URL || "https://qrlpro.com").replace(
-  /\/+$/,
-  "",
-);
+const siteUrl = (
+  process.env.SITE_URL ||
+  process.env.VITE_SITE_URL ||
+  "https://www.qrlpro.com"
+).replace(/\/+$/, "");
 
 if (!process.env.SITE_URL && !process.env.VITE_SITE_URL) {
   console.warn(
-    "[generate-seo] No SITE_URL set — using the default https://qrlpro.com in robots.txt/sitemap.xml. " +
+    "[generate-seo] No SITE_URL set — using the default https://www.qrlpro.com in robots.txt/sitemap.xml. " +
       "Set SITE_URL in your host's environment settings to override it.",
   );
 }
@@ -30,6 +32,8 @@ const ROUTES = [
   "/wifi-qr-code-generator",
   "/whatsapp-qr-code-generator",
   "/text-qr-code-generator",
+  "/qr-code-reader",
+  "/qr-code-size-calculator",
   "/how-to-scan-a-qr-code",
   "/static-vs-dynamic-qr-codes",
   "/qr-code-safety",

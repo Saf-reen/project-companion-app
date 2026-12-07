@@ -3,9 +3,9 @@ import { SeoPage, type SeoSection } from "@/components/seo/SeoPage";
 import { SITE } from "@/config/config";
 import { pageMeta } from "@/lib/seo";
 
-const TITLE = `Free Wi-Fi QR Code Generator — No Sign-Up | ${SITE.name}`;
+const TITLE = `Free Wi-Fi QR Code Generator Online — No Sign-Up | ${SITE.name}`;
 const DESC =
-  "Make a Wi-Fi QR code so guests join your network with one scan. Free, no sign-up, and your password never leaves your browser.";
+  "Make a Wi-Fi QR code online so guests join your network with one scan of their phone camera. Free, no sign-up, and your password never leaves your browser.";
 
 export const Route = createFileRoute("/wifi-qr-code-generator")({
   head: () => pageMeta("/wifi-qr-code-generator", TITLE, DESC),

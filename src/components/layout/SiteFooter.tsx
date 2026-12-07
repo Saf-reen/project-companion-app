@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { SITE } from "@/config/config";
-import { GENERATOR_PAGES, GUIDE_PAGES } from "@/config/pages";
+import { GENERATOR_PAGES, GUIDE_PAGES, TOOL_PAGES } from "@/config/pages";
 import { Logo } from "./SiteHeader";
 
 export function SiteFooter() {
@@ -36,7 +36,7 @@ export function SiteFooter() {
         aria-label="QR code tools and guides"
         className="mx-auto flex max-w-6xl flex-wrap gap-x-6 gap-y-2 px-4 pb-6 text-sm text-muted-foreground"
       >
-        {[...GENERATOR_PAGES, ...GUIDE_PAGES].map((p) => (
+        {[...GENERATOR_PAGES, ...TOOL_PAGES, ...GUIDE_PAGES].map((p) => (
           <Link key={p.to} to={p.to} className="hover:text-foreground">
             {p.label}
           </Link>

@@ -13,9 +13,9 @@ export const SITE = {
   name: "QRL",
   url:
     (import.meta.env["VITE_SITE_URL"] as string | undefined)?.replace(/\/+$/, "") ||
-    "https://qrlpro.com",
+    "https://www.qrlpro.com",
   description:
-    "Create free QR codes for links, Wi-Fi, text and WhatsApp in seconds. No sign-up, no watermark, unlimited — and your codes never expire.",
+    "Create and scan free QR codes online for links, Wi-Fi, text and WhatsApp in seconds. No sign-up, no watermark, unlimited — and your codes never expire.",
   /** 1200x630 social preview image, stored at public/og-image.png. */
   ogImage: "/og-image.png",
   /** Set once a social account exists, e.g. "@QRL". Left unset for now. */

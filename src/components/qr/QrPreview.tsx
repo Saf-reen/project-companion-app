@@ -5,6 +5,7 @@ import {
   Download,
   FileCode,
   Loader2,
+  Printer,
   QrCode,
 } from "lucide-react";
 import { useEffect, useState } from "react";
@@ -12,10 +13,12 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import {
   copyImageToClipboard,
-  downloadDataUrl,
   downloadSvg,
-  renderPngDataUrl,
+  printImage,
+  printReadiness,
+  renderPng,
   renderSvg,
+  saveFile,
   verifyScan,
 } from "@/services/qrService";
 import type { QrOptions } from "@/types";
@@ -23,22 +26,24 @@ import type { QrOptions } from "@/types";
 export function QrImage({
   payload,
   options,
+  logo,
   className,
 }: {
   payload: string;
   options: QrOptions;
+  logo?: string | null;
   className?: string;
 }) {
   const [src, setSrc] = useState<string | null>(null);
   useEffect(() => {
     let alive = true;
-    renderPngDataUrl(payload, options)
+    renderPng(payload, options, logo)
       .then((u) => alive && setSrc(u))
       .catch(() => alive && setSrc(null));
     return () => {
       alive = false;
     };
-  }, [payload, options]);
+  }, [payload, options, logo]);
   return src ? (
     <img src={src} alt="Generated QR code" className={className} />
   ) : (
@@ -50,63 +55,90 @@ export function QrDownloads({
   payload,
   options,
   name,
+  logo,
 }: {
   payload: string;
   options: QrOptions;
   name: string;
+  logo?: string | null;
 }) {
   const png = async () => {
     try {
-      downloadDataUrl(await renderPngDataUrl(payload, options), `${name}.png`);
+      await saveFile(await renderPng(payload, options, logo), `${name}.png`, "image/png");
     } catch {
       toast.error("Could not export PNG.");
     }
   };
   const svg = async () => {
     try {
-      downloadSvg(await renderSvg(payload, options), `${name}.svg`);
+      await downloadSvg(await renderSvg(payload, options), `${name}.svg`);
     } catch {
       toast.error("Could not export SVG.");
     }
   };
   const copy = async () => {
     try {
-      await copyImageToClipboard(await renderPngDataUrl(payload, options));
+      await copyImageToClipboard(await renderPng(payload, options, logo));
       toast.success("QR code image copied");
     } catch (e) {
       toast.error(e instanceof Error ? e.message : "Could not copy the image.");
     }
   };
+  const print = () => {
+    try {
+      printImage(() => renderPng(payload, options, logo));
+    } catch (e) {
+      toast.error(e instanceof Error ? e.message : "Could not open the print window.");
+    }
+  };
   return (
-    <div className="flex flex-wrap gap-2">
-      <Button onClick={png}>
-        <Download /> Download PNG
-      </Button>
-      <Button variant="outline" onClick={svg}>
-        <FileCode /> Download SVG
-      </Button>
-      <Button variant="outline" onClick={copy}>
-        <Clipboard /> Copy image
-      </Button>
+    <div className="space-y-1.5">
+      <div className="flex flex-wrap gap-2">
+        <Button onClick={png}>
+          <Download /> Download PNG
+        </Button>
+        <Button variant="outline" onClick={svg}>
+          <FileCode /> Download SVG
+        </Button>
+        <Button variant="outline" onClick={print}>
+          <Printer /> Print
+        </Button>
+        <Button variant="outline" onClick={copy}>
+          <Clipboard /> Copy image
+        </Button>
+      </div>
+      {logo && (
+        <p className="text-xs text-muted-foreground">
+          The SVG download doesn't include the logo — use PNG or Print for that.
+        </p>
+      )}
     </div>
   );
 }
 
 /** Decodes the rendered QR back and reports whether it actually scans. */
-export function QrScanBadge({ payload, options }: { payload: string; options: QrOptions }) {
+export function QrScanBadge({
+  payload,
+  options,
+  logo,
+}: {
+  payload: string;
+  options: QrOptions;
+  logo?: string | null;
+}) {
   const [status, setStatus] = useState<"checking" | "ok" | "fail">("checking");
 
   useEffect(() => {
     let alive = true;
     setStatus("checking");
-    renderPngDataUrl(payload, options)
+    renderPng(payload, options, logo)
       .then((dataUrl) => verifyScan(dataUrl, payload))
       .then((ok) => alive && setStatus(ok ? "ok" : "fail"))
       .catch(() => alive && setStatus("fail"));
     return () => {
       alive = false;
     };
-  }, [payload, options]);
+  }, [payload, options, logo]);
 
   if (status === "checking")
     return (
@@ -117,13 +149,31 @@ export function QrScanBadge({ payload, options }: { payload: string; options: Qr
   if (status === "ok")
     return (
       <p className="flex items-center gap-1.5 text-xs font-medium text-emerald-600 dark:text-emerald-400">
-        <CheckCircle2 className="h-3.5 w-3.5" /> Verified scannable
+        <CheckCircle2 className="h-3.5 w-3.5" /> Verified scannable{logo ? " with logo" : ""}
       </p>
     );
   return (
     <p className="flex items-center gap-1.5 text-xs font-medium text-destructive">
-      <AlertTriangle className="h-3.5 w-3.5" /> Couldn't verify this scans — try adjusting colors,
-      size or margin.
+      <AlertTriangle className="h-3.5 w-3.5" />
+      {logo
+        ? " Doesn't scan with the logo added — try a smaller/simpler logo or shortening the content."
+        : " Couldn't verify this scans — try adjusting colors, size or margin."}
+    </p>
+  );
+}
+
+/** Reports whether the current style settings are safe to print at. */
+export function QrPrintBadge({ options }: { options: QrOptions }) {
+  const { ready, issues } = printReadiness(options);
+  if (ready)
+    return (
+      <p className="flex items-center gap-1.5 text-xs font-medium text-emerald-600 dark:text-emerald-400">
+        <CheckCircle2 className="h-3.5 w-3.5" /> Ready to print
+      </p>
+    );
+  return (
+    <p className="flex items-center gap-1.5 text-xs font-medium text-amber-600 dark:text-amber-400">
+      <AlertTriangle className="h-3.5 w-3.5" /> {issues[0]}
     </p>
   );
 }

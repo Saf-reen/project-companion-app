@@ -1,4 +1,5 @@
 import { Link } from "@tanstack/react-router";
+import type { ReactNode } from "react";
 import { Container, PageHeader } from "@/components/layout/Page";
 import { QrGenerator } from "@/components/qr/QrGenerator";
 import {
@@ -8,7 +9,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
-import { GENERATOR_PAGES, GUIDE_PAGES } from "@/config/pages";
+import { GENERATOR_PAGES, GUIDE_PAGES, TOOL_PAGES } from "@/config/pages";
 import type { QrType } from "@/types";
 
 export interface SeoSection {
@@ -26,6 +27,7 @@ export function SeoPage({
   h1,
   intro,
   initialType,
+  tool,
   sections,
   faq,
 }: {
@@ -33,6 +35,8 @@ export function SeoPage({
   h1: string;
   intro: string;
   initialType?: QrType;
+  /** A tool other than the QR generator, e.g. the reader or size calculator. Takes priority over initialType. */
+  tool?: ReactNode;
   sections: SeoSection[];
   faq?: [string, string][];
 }) {
@@ -40,9 +44,9 @@ export function SeoPage({
     <Container>
       <PageHeader title={h1} subtitle={intro} />
 
-      {initialType && (
+      {(tool || initialType) && (
         <div className="mb-12 rounded-2xl border bg-surface p-4 md:p-6">
-          <QrGenerator initialType={initialType} />
+          {tool ?? <QrGenerator {...(initialType ? { initialType } : {})} />}
         </div>
       )}
 
@@ -77,13 +81,15 @@ export function SeoPage({
         <div>
           <h2 className="font-semibold">More QR code tools</h2>
           <ul className="mt-3 space-y-2 text-sm">
-            {GENERATOR_PAGES.filter((p) => p.to !== path).map((p) => (
-              <li key={p.to}>
-                <Link to={p.to} className="text-muted-foreground underline hover:text-foreground">
-                  {p.label}
-                </Link>
-              </li>
-            ))}
+            {[...GENERATOR_PAGES, ...TOOL_PAGES]
+              .filter((p) => p.to !== path)
+              .map((p) => (
+                <li key={p.to}>
+                  <Link to={p.to} className="text-muted-foreground underline hover:text-foreground">
+                    {p.label}
+                  </Link>
+                </li>
+              ))}
           </ul>
         </div>
         <div>
@@ -100,7 +106,7 @@ export function SeoPage({
         </div>
       </nav>
 
-      {!initialType && (
+      {!initialType && !tool && (
         <div className="mt-10">
           <Button asChild size="lg">
             <Link to="/">Make a free QR code</Link>

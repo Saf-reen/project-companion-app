@@ -6,7 +6,7 @@
 export const GENERATOR_PAGES = [
   {
     to: "/link-to-qr-code-generator",
-    label: "Link to QR code",
+    label: "Link (URL) to QR code",
     desc: "Turn any web address into a QR code.",
   },
   {
@@ -23,6 +23,19 @@ export const GENERATOR_PAGES = [
     to: "/text-qr-code-generator",
     label: "Text to QR code",
     desc: "Turn plain text into a scannable code.",
+  },
+] as const;
+
+export const TOOL_PAGES = [
+  {
+    to: "/qr-code-reader",
+    label: "QR code reader / scanner",
+    desc: "Scan with your camera or upload an image to decode a QR code.",
+  },
+  {
+    to: "/qr-code-size-calculator",
+    label: "QR code size calculator",
+    desc: "Get the right print size for how far away people will scan.",
   },
 ] as const;
 
