@@ -55,7 +55,7 @@ function Page() {
   return (
     <SeoPage
       path="/qr-code-size-calculator"
-      h1="QR Code Size Calculator"
+      h1="Free QR Code Size Calculator"
       intro="Enter how far away people will scan from, and get a recommended print size using the common one-tenth-of-distance rule."
       tool={<SizeCalculator />}
       sections={SECTIONS}

@@ -146,7 +146,7 @@ function Home() {
         </section>
 
         <section className="py-10">
-          <div className="grid gap-8 rounded-3xl border bg-card p-8 md:grid-cols-[1fr_auto] md:items-center">
+          <div className="flex flex-col items-start gap-6 rounded-3xl border bg-card p-8 md:flex-row md:items-center md:justify-between md:gap-8">
             <div>
               <h2 className="flex items-center gap-2 text-3xl font-bold">
                 <InfinityIcon className="h-8 w-8 text-primary" /> Your code never expires
@@ -166,7 +166,7 @@ function Home() {
                 .
               </p>
             </div>
-            <Button asChild size="lg" variant="outline">
+            <Button asChild size="lg" variant="outline" className="shrink-0">
               <a href="#generator">Make a code that lasts</a>
             </Button>
           </div>
