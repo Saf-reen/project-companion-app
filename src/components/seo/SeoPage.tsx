@@ -2,12 +2,7 @@ import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import { Container, PageHeader } from "@/components/layout/Page";
 import { QrGenerator } from "@/components/qr/QrGenerator";
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
+import { Faq } from "@/components/seo/Faq";
 import { Button } from "@/components/ui/button";
 import { GENERATOR_PAGES, GUIDE_PAGES, TOOL_PAGES } from "@/config/pages";
 import type { QrType } from "@/types";
@@ -66,14 +61,7 @@ export function SeoPage({
       {faq && faq.length > 0 && (
         <section className="mt-12 max-w-3xl">
           <h2 className="text-2xl font-bold">Frequently asked questions</h2>
-          <Accordion type="single" collapsible className="mt-4">
-            {faq.map(([q, a]) => (
-              <AccordionItem key={q} value={q}>
-                <AccordionTrigger className="text-left">{q}</AccordionTrigger>
-                <AccordionContent className="text-muted-foreground">{a}</AccordionContent>
-              </AccordionItem>
-            ))}
-          </Accordion>
+          <Faq faq={faq} />
         </section>
       )}
 

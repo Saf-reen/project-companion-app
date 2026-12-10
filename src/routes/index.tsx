@@ -3,12 +3,7 @@ import { Infinity as InfinityIcon, Palette, ShieldCheck, Smartphone, Zap } from 
 import { Button } from "@/components/ui/button";
 import { AdSlot } from "@/components/ads/AdSlot";
 import { QrGenerator } from "@/components/qr/QrGenerator";
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
+import { Faq } from "@/components/seo/Faq";
 import { SITE } from "@/config/config";
 import { GENERATOR_PAGES, GUIDE_PAGES, TOOL_PAGES } from "@/config/pages";
 import { HOME_TITLE, pageMeta } from "@/lib/seo";
@@ -230,14 +225,7 @@ function Home() {
         <section className="grid gap-8 py-10 lg:grid-cols-[1fr_300px]">
           <div>
             <h2 className="text-3xl font-bold">Frequently asked questions</h2>
-            <Accordion type="single" collapsible className="mt-4">
-              {FAQ.map(([q, a]) => (
-                <AccordionItem key={q} value={q}>
-                  <AccordionTrigger className="text-left">{q}</AccordionTrigger>
-                  <AccordionContent className="text-muted-foreground">{a}</AccordionContent>
-                </AccordionItem>
-              ))}
-            </Accordion>
+            <Faq faq={FAQ} />
           </div>
           <AdSlot slot="home-faq-sidebar" className="min-h-64" />
         </section>
