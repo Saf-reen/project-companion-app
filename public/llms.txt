@@ -1,0 +1,28 @@
+# QRL — Free QR Code Generator
+
+> QRL is a free, unlimited QR code generator and scanner. QR codes are created entirely in the visitor's browser and encode content directly — never a link that redirects through a server — so they never expire and need no account. The site is funded by directly-sold, on-site advertising rather than subscriptions.
+
+## Tools
+
+- [QR code generator](https://www.qrlpro.com/): Create QR codes for links, text, Wi-Fi and WhatsApp, with optional logo embedding, live preview, and a built-in scan check before download.
+- [Link to QR code generator](https://www.qrlpro.com/link-to-qr-code-generator): Turn any website URL into a QR code.
+- [Wi-Fi QR code generator](https://www.qrlpro.com/wifi-qr-code-generator): Let guests join a Wi-Fi network by scanning a code, with a printable "Scan to join our Wi-Fi" sign.
+- [WhatsApp QR code generator](https://www.qrlpro.com/whatsapp-qr-code-generator): Open a WhatsApp chat, with an optional pre-filled message.
+- [Text to QR code generator](https://www.qrlpro.com/text-qr-code-generator): Encode plain text or a short message.
+- [QR code reader / scanner](https://www.qrlpro.com/qr-code-reader): Decode a QR code using a camera or an uploaded image, entirely in the browser.
+- [QR code size calculator](https://www.qrlpro.com/qr-code-size-calculator): Get a recommended print size based on how far away people will scan from.
+
+## Guides
+
+- [How to scan a QR code](https://www.qrlpro.com/how-to-scan-a-qr-code): Scanning instructions for iPhone and Android.
+- [Static vs dynamic QR codes](https://www.qrlpro.com/static-vs-dynamic-qr-codes): The difference, and which to use.
+- [Are QR codes safe?](https://www.qrlpro.com/qr-code-safety): How QR code scams work and how to avoid them.
+
+## About
+
+- [About QRL](https://www.qrlpro.com/about): What QRL is and how it works.
+- [How we make money](https://www.qrlpro.com/how-we-make-money): No tracking, no redirects, no account, free forever.
+- [Advertise with us](https://www.qrlpro.com/advertise): Direct, on-site ad placements for businesses.
+- [Privacy Policy](https://www.qrlpro.com/privacy)
+- [Terms](https://www.qrlpro.com/terms)
+- [Contact](https://www.qrlpro.com/contact)

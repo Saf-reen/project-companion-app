@@ -22,7 +22,7 @@ import {
 } from "@/components/ui/select";
 import { Slider } from "@/components/ui/slider";
 import { Switch } from "@/components/ui/switch";
-import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Textarea } from "@/components/ui/textarea";
 import { DEFAULT_QR_OPTIONS } from "@/config/config";
 import { buildPayload, makeId, renderPngDataUrl, scanWarning } from "@/services/qrService";
@@ -132,10 +132,8 @@ export function QrGenerator({ initialType = "url" }: { initialType?: QrType }) {
               </TabsTrigger>
             ))}
           </TabsList>
-        </Tabs>
 
-        <div className="space-y-4">
-          {type === "url" && (
+          <TabsContent value="url" className="space-y-4">
             <Field id="url" label="Website URL">
               <Input
                 id="url"
@@ -145,8 +143,8 @@ export function QrGenerator({ initialType = "url" }: { initialType?: QrType }) {
                 onChange={(e) => set("url", e.target.value)}
               />
             </Field>
-          )}
-          {type === "text" && (
+          </TabsContent>
+          <TabsContent value="text" className="space-y-4">
             <Field id="text" label="Text">
               <Textarea
                 id="text"
@@ -156,8 +154,8 @@ export function QrGenerator({ initialType = "url" }: { initialType?: QrType }) {
                 onChange={(e) => set("text", e.target.value)}
               />
             </Field>
-          )}
-          {type === "wifi" && (
+          </TabsContent>
+          <TabsContent value="wifi" className="space-y-4">
             <div className="grid gap-4 sm:grid-cols-2">
               <Field id="ssid" label="Network name (SSID)">
                 <Input
@@ -201,37 +199,33 @@ export function QrGenerator({ initialType = "url" }: { initialType?: QrType }) {
                 <Label htmlFor="hidden">Hidden network</Label>
               </div>
             </div>
-          )}
-          {type === "whatsapp" && (
-            <>
-              <Field id="phone" label="Phone number with country code">
-                <Input
-                  id="phone"
-                  inputMode="tel"
-                  placeholder="+1 555 123 4567"
-                  value={fields.phone}
-                  onChange={(e) => set("phone", e.target.value)}
-                />
-              </Field>
-              <Field id="msg" label="Prefilled message (optional)">
-                <Textarea
-                  id="msg"
-                  rows={3}
-                  value={fields.message}
-                  onChange={(e) => set("message", e.target.value)}
-                />
-              </Field>
-            </>
-          )}
-          {error && (
-            <p
-              role="alert"
-              className="flex items-center gap-2 text-sm font-medium text-destructive"
-            >
-              <AlertCircle className="h-4 w-4" /> {error}
-            </p>
-          )}
-        </div>
+          </TabsContent>
+          <TabsContent value="whatsapp" className="space-y-4">
+            <Field id="phone" label="Phone number with country code">
+              <Input
+                id="phone"
+                inputMode="tel"
+                placeholder="+1 555 123 4567"
+                value={fields.phone}
+                onChange={(e) => set("phone", e.target.value)}
+              />
+            </Field>
+            <Field id="msg" label="Prefilled message (optional)">
+              <Textarea
+                id="msg"
+                rows={3}
+                value={fields.message}
+                onChange={(e) => set("message", e.target.value)}
+              />
+            </Field>
+          </TabsContent>
+        </Tabs>
+
+        {error && (
+          <p role="alert" className="flex items-center gap-2 text-sm font-medium text-destructive">
+            <AlertCircle className="h-4 w-4" /> {error}
+          </p>
+        )}
 
         <details className="group rounded-lg border p-4" open>
           <summary className="cursor-pointer text-sm font-semibold">Customize</summary>

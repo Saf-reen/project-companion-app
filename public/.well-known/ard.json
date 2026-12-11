@@ -1,0 +1,29 @@
+{
+  "version": "1.0",
+  "name": "QRL",
+  "description": "Free, unlimited QR code generator and scanner. QR codes are generated in the browser and encode content directly, with no accounts, no tracking and no redirects.",
+  "url": "https://www.qrlpro.com",
+  "contact": "mailto:quickresponselink@gmail.com",
+  "llms_txt": "https://www.qrlpro.com/llms.txt",
+  "sitemap": "https://www.qrlpro.com/sitemap.xml",
+  "resources": [
+    {
+      "name": "QR code generator",
+      "type": "tool",
+      "url": "https://www.qrlpro.com/",
+      "description": "Create QR codes for links, text, Wi-Fi and WhatsApp with a live preview and a built-in scan check."
+    },
+    {
+      "name": "QR code reader / scanner",
+      "type": "tool",
+      "url": "https://www.qrlpro.com/qr-code-reader",
+      "description": "Decode a QR code from a camera feed or an uploaded image, entirely client-side."
+    },
+    {
+      "name": "QR code size calculator",
+      "type": "tool",
+      "url": "https://www.qrlpro.com/qr-code-size-calculator",
+      "description": "Recommended print size for a QR code based on scanning distance."
+    }
+  ]
+}
