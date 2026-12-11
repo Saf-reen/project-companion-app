@@ -24,13 +24,14 @@ export const Route = createFileRoute("/privacy")({
         </p>
         <p>
           <strong className="text-foreground">Cookies and storage.</strong> We do not set tracking
-          cookies. Your browser's session storage may be used to remember that you closed a pop-up
-          during your visit; it is cleared when you close the tab.
+          cookies of our own. Your browser's session storage may be used to remember that you closed
+          a pop-up during your visit; it is cleared when you close the tab. See "Advertising" below
+          for cookies set by our advertising partner.
         </p>
         <p>
           <strong className="text-foreground">Fonts and third parties.</strong> Fonts are served
-          from this site, so your browser does not contact a font provider. We currently use no
-          analytics service.
+          from this site, so your browser does not contact a font provider. We run no analytics
+          service of our own.
         </p>
         <p>
           <strong className="text-foreground">Server logs.</strong> Like most websites, our hosting
@@ -38,10 +39,34 @@ export const Route = createFileRoute("/privacy")({
           requested) for security and reliability.
         </p>
         <p>
-          <strong className="text-foreground">Advertising.</strong> The site displays ads from
-          businesses we work with directly to keep the generator free. Ads link to the advertiser's
-          own website, which has its own privacy practices. If a third-party ad network or analytics
-          tool is ever enabled, this policy will be updated first.
+          <strong className="text-foreground">Advertising.</strong> We keep the generator free by
+          selling some ad space directly to businesses — those ads link to the advertiser's own
+          site, which has its own privacy practices. We are also in the process of adding Google
+          AdSense to fill unsold space. Once AdSense ads are live, Google may set cookies and use
+          other identifiers to show ads based on your visits to this and other sites; Google's own
+          policies explain what it collects and how. At that point you'll be able to see and adjust
+          the ad topics associated with your browser, or opt out of personalized advertising
+          entirely, at{" "}
+          <a
+            className="underline hover:text-foreground"
+            href="https://adssettings.google.com/"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Google's Ads Settings
+          </a>{" "}
+          or via{" "}
+          <a
+            className="underline hover:text-foreground"
+            href="https://www.aboutads.info/choices/"
+            target="_blank"
+            rel="noreferrer"
+          >
+            aboutads.info
+          </a>
+          . Visitors from the EEA, UK or Switzerland will be shown a consent choice before any
+          personalized ad is served, as required by Google's policies. This section will be updated
+          once AdSense ads actually go live on the site.
         </p>
         <p>
           <strong className="text-foreground">Messages you send us.</strong> If you use the contact

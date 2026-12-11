@@ -23,22 +23,26 @@ function Page() {
           <h2 className="text-2xl font-bold text-foreground">How we make money</h2>
           <p className="mt-3">
             We sell a small number of on-site ad placements directly to businesses, the same way a
-            newspaper or a printed magazine sells ad space. There is no ad network, no bidding
-            auction and no third-party ad script on this site. If a slot isn't sold, it just shows a
-            plain "advertise with us" placeholder instead of an ad. See our{" "}
+            newspaper or a printed magazine sells ad space — see our{" "}
             <Link to="/advertise" className="underline hover:text-foreground">
               advertising page
             </Link>{" "}
-            for details.
+            for details. We also show ads from Google AdSense to fill space we haven't sold
+            directly. If a slot isn't sold and AdSense has nothing relevant to show, it just
+            displays a plain "advertise with us" placeholder instead of an ad.
           </p>
         </section>
         <section>
           <h2 className="text-2xl font-bold text-foreground">What we never do</h2>
           <ul className="mt-3 list-disc space-y-2 pl-5">
             <li>
-              <strong className="text-foreground">No tracking.</strong> We don't run analytics
-              scripts, ad-network pixels or fingerprinting on this site, and what you type into the
-              generator is never uploaded anywhere.
+              <strong className="text-foreground">No tracking of our own.</strong> We don't run
+              analytics scripts or fingerprinting, and what you type into the generator is never
+              uploaded anywhere. Google AdSense may use cookies to show more relevant ads — see our{" "}
+              <Link to="/privacy" className="underline hover:text-foreground">
+                Privacy Policy
+              </Link>{" "}
+              for what that means and how to opt out.
             </li>
             <li>
               <strong className="text-foreground">No redirects.</strong> Every QR code we generate
