@@ -5,7 +5,7 @@ import { AdSlot } from "@/components/ads/AdSlot";
 import { QrGenerator } from "@/components/qr/QrGenerator";
 import { Faq } from "@/components/seo/Faq";
 import { SITE } from "@/config/config";
-import { GENERATOR_PAGES, GUIDE_PAGES, TOOL_PAGES } from "@/config/pages";
+import { GENERATOR_PAGES, GUIDE_PAGES, TOOL_PAGES, USE_CASE_PAGES } from "@/config/pages";
 import { HOME_TITLE, pageMeta } from "@/lib/seo";
 
 const TITLE = HOME_TITLE;
@@ -198,6 +198,22 @@ function Home() {
           <h2 className="text-3xl font-bold">More free QR code tools</h2>
           <div className="mt-6 grid gap-4 sm:grid-cols-2">
             {TOOL_PAGES.map((p) => (
+              <Link
+                key={p.to}
+                to={p.to}
+                className="rounded-xl border bg-card p-5 transition-colors hover:border-primary"
+              >
+                <h3 className="font-semibold">{p.label}</h3>
+                <p className="mt-1 text-sm text-muted-foreground">{p.desc}</p>
+              </Link>
+            ))}
+          </div>
+        </section>
+
+        <section className="py-10">
+          <h2 className="text-3xl font-bold">QR codes for specific uses</h2>
+          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {USE_CASE_PAGES.map((p) => (
               <Link
                 key={p.to}
                 to={p.to}

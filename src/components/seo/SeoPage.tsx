@@ -4,7 +4,7 @@ import { Container, PageHeader } from "@/components/layout/Page";
 import { QrGenerator } from "@/components/qr/QrGenerator";
 import { Faq } from "@/components/seo/Faq";
 import { Button } from "@/components/ui/button";
-import { GENERATOR_PAGES, GUIDE_PAGES, TOOL_PAGES } from "@/config/pages";
+import { GENERATOR_PAGES, GUIDE_PAGES, TOOL_PAGES, USE_CASE_PAGES } from "@/config/pages";
 import type { QrType } from "@/types";
 
 export interface SeoSection {
@@ -65,7 +65,7 @@ export function SeoPage({
         </section>
       )}
 
-      <nav aria-label="Related pages" className="mt-14 grid gap-8 border-t pt-8 sm:grid-cols-2">
+      <nav aria-label="Related pages" className="mt-14 grid gap-8 border-t pt-8 sm:grid-cols-3">
         <div>
           <h2 className="font-semibold">More QR code tools</h2>
           <ul className="mt-3 space-y-2 text-sm">
@@ -84,6 +84,18 @@ export function SeoPage({
           <h2 className="font-semibold">Guides</h2>
           <ul className="mt-3 space-y-2 text-sm">
             {GUIDE_PAGES.filter((p) => p.to !== path).map((p) => (
+              <li key={p.to}>
+                <Link to={p.to} className="text-muted-foreground underline hover:text-foreground">
+                  {p.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <h2 className="font-semibold">Use cases</h2>
+          <ul className="mt-3 space-y-2 text-sm">
+            {USE_CASE_PAGES.filter((p) => p.to !== path).map((p) => (
               <li key={p.to}>
                 <Link to={p.to} className="text-muted-foreground underline hover:text-foreground">
                   {p.label}

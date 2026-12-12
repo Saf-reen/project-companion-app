@@ -44,3 +44,26 @@ export const GUIDE_PAGES = [
   { to: "/static-vs-dynamic-qr-codes", label: "Static vs dynamic QR codes" },
   { to: "/qr-code-safety", label: "Are QR codes safe?" },
 ] as const;
+
+export const USE_CASE_PAGES = [
+  {
+    to: "/qr-codes-for-restaurant-menus",
+    label: "QR codes for restaurant menus",
+    desc: "Link a table tent or sticker to your menu online.",
+  },
+  {
+    to: "/qr-codes-for-business-cards",
+    label: "QR codes for business cards",
+    desc: "Open your LinkedIn, portfolio or booking page with one scan.",
+  },
+  {
+    to: "/qr-codes-for-weddings-and-events",
+    label: "QR codes for weddings & events",
+    desc: "Link invitations to your RSVP, website or a shared photo album.",
+  },
+  {
+    to: "/qr-codes-for-product-packaging",
+    label: "QR codes for product packaging",
+    desc: "Add instructions, warranty registration or reviews to a label.",
+  },
+] as const;

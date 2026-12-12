@@ -18,6 +18,13 @@
 - [Static vs dynamic QR codes](https://www.qrlpro.com/static-vs-dynamic-qr-codes): The difference, and which to use.
 - [Are QR codes safe?](https://www.qrlpro.com/qr-code-safety): How QR code scams work and how to avoid them.
 
+## Use cases
+
+- [QR codes for restaurant menus](https://www.qrlpro.com/qr-codes-for-restaurant-menus): Link a table tent or sticker to a menu hosted online.
+- [QR codes for business cards](https://www.qrlpro.com/qr-codes-for-business-cards): Open a LinkedIn profile, portfolio or booking page with one scan.
+- [QR codes for weddings & events](https://www.qrlpro.com/qr-codes-for-weddings-and-events): Link invitations to an RSVP form, wedding website or shared photo album.
+- [QR codes for product packaging](https://www.qrlpro.com/qr-codes-for-product-packaging): Add instructions, warranty registration or reviews to a label.
+
 ## About
 
 - [About QRL](https://www.qrlpro.com/about): What QRL is and how it works.
