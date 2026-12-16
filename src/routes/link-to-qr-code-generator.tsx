@@ -16,14 +16,14 @@ const SECTIONS: SeoSection[] = [
   {
     heading: "How to turn a link into a QR code",
     paragraphs: [
-      "Paste or type the web address into the box above. You don't need to add https:// yourself, because QRL adds it for you. Press Generate, check the live preview, and download the finished code as a PNG for screens and documents, or as an SVG for sharp printing at any size.",
+      "Paste or type the web address into the box above. You don't need to add https:// yourself, because QRLPro adds it for you. Press Generate, check the live preview, and download the finished code as a PNG for screens and documents, or as an SVG for sharp printing at any size.",
       "Use the Customize panel to change the colors, size and margin. A dark code on a light background scans best, and a margin of 4 modules or more helps phones find the edges of the code.",
     ],
   },
   {
     heading: "Why these codes never expire",
     paragraphs: [
-      "QRL makes static QR codes. Your web address is written directly into the pattern, so a scan takes people straight to your page. There is no middle server that can be switched off, no subscription to renew, and nothing that can break after a few months.",
+      "QRLPro makes static QR codes. Your web address is written directly into the pattern, so a scan takes people straight to your page. There is no middle server that can be switched off, no subscription to renew, and nothing that can break after a few months.",
       "The trade-off is that a static code can't be edited later and can't count scans. If your link might change, point the code at a page you control and update that page instead. Our guide on static vs dynamic QR codes explains the difference in more detail.",
     ],
   },
@@ -49,7 +49,7 @@ const FAQ: [string, string][] = [
   ],
   [
     "Do I have to type https://?",
-    "No. If you enter a bare domain such as example.com, QRL adds https:// automatically.",
+    "No. If you enter a bare domain such as example.com, QRLPro adds https:// automatically.",
   ],
   [
     "Can I change the link after printing?",

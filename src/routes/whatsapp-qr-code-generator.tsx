@@ -17,7 +17,7 @@ const SECTIONS: SeoSection[] = [
     heading: "How to make a WhatsApp QR code",
     paragraphs: [
       "Enter the phone number including the country code, for example +1 555 123 4567. Spaces, dashes and the plus sign are fine. You can also add a message, which will already be typed into the chat when it opens. Press Generate and download the code.",
-      "QRL turns your details into a standard WhatsApp chat link, so the code works with regular WhatsApp and WhatsApp Business numbers.",
+      "QRLPro turns your details into a standard WhatsApp chat link, so the code works with regular WhatsApp and WhatsApp Business numbers.",
     ],
   },
   {

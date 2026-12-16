@@ -7,22 +7,22 @@ export const GENERATOR_PAGES = [
   {
     to: "/link-to-qr-code-generator",
     label: "Link (URL) to QR code",
-    desc: "Turn any web address into a QR code.",
+    desc: "Turn a website address into a QR code and make your webpage easier to access.",
   },
   {
     to: "/wifi-qr-code-generator",
     label: "Wi-Fi QR code",
-    desc: "Let guests join your network with one scan.",
+    desc: "Let guests and visitors connect to your wireless network without typing the password.",
   },
   {
     to: "/whatsapp-qr-code-generator",
     label: "WhatsApp QR code",
-    desc: "Open a chat with you or your business.",
+    desc: "Make it easier for customers and contacts to start a conversation with you.",
   },
   {
     to: "/text-qr-code-generator",
     label: "Text to QR code",
-    desc: "Turn plain text into a scannable code.",
+    desc: "Convert a message, instruction or important information into a scannable QR code.",
   },
 ] as const;
 
@@ -30,12 +30,12 @@ export const TOOL_PAGES = [
   {
     to: "/qr-code-reader",
     label: "QR code reader / scanner",
-    desc: "Scan with your camera or upload an image to decode a QR code.",
+    desc: "Have a QR code saved as an image? Upload it or use your camera to read the information encoded in it.",
   },
   {
     to: "/qr-code-size-calculator",
     label: "QR code size calculator",
-    desc: "Get the right print size for how far away people will scan.",
+    desc: "Planning to print your QR code on a poster, business card or product label? Estimate a suitable size here.",
   },
 ] as const;
 

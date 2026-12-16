@@ -35,7 +35,7 @@ const SECTIONS: SeoSection[] = [
   {
     heading: "If you make QR codes for others",
     paragraphs: [
-      "Print your web address in words under the code so people can check it. Keep the code in a place where it can't easily be covered. Because QRL codes are static, nothing about them can be changed later by us or by anyone else.",
+      "Print your web address in words under the code so people can check it. Keep the code in a place where it can't easily be covered. Because QRLPro codes are static, nothing about them can be changed later by us or by anyone else.",
     ],
   },
 ];
@@ -50,7 +50,7 @@ const FAQ: [string, string][] = [
     "Your phone shows the web address before it opens. Read it before you tap.",
   ],
   [
-    "Are the codes made with QRL safe?",
+    "Are the codes made with QRLPro safe?",
     "Codes made here contain only what you type, with no tracking or redirect through our servers.",
   ],
 ];

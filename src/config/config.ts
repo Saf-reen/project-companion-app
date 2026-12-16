@@ -4,21 +4,21 @@ import type { QrOptions } from "@/types";
  * Site identity, used everywhere a brand name/URL is needed (page titles,
  * Open Graph tags, JSON-LD, sitemap, robots.txt).
  *
- * The brand name (QRL) and domain (qrlpro.com) live here. Change them here
+ * The brand name (QRLPro) and domain (qrlpro.com) live here. Change them here
  * (and set VITE_SITE_URL in your host's environment settings) and they
  * propagate everywhere; nothing else in the app should hardcode the brand
  * name or a site URL.
  */
 export const SITE = {
-  name: "QRL",
+  name: "QRLPro",
   url:
     (import.meta.env["VITE_SITE_URL"] as string | undefined)?.replace(/\/+$/, "") ||
     "https://www.qrlpro.com",
   description:
-    "Create or scan free QR codes for links, Wi-Fi, text and WhatsApp. No sign-up, unlimited, and codes never expire.",
+    "Create free QR codes for links, Wi-Fi, WhatsApp and text with QRLPro. Customize, preview and download your QR codes online without signing up.",
   /** 1200x630 social preview image, stored at public/og-image.png. */
   ogImage: "/og-image.png",
-  /** Set once a social account exists, e.g. "@QRL". Left unset for now. */
+  /** Set once a social account exists, e.g. "@QRLPro". Left unset for now. */
   twitterHandle: undefined as string | undefined,
 };
 

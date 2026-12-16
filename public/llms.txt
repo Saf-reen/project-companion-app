@@ -1,6 +1,6 @@
-# QRL — Free QR Code Generator
+# QRLPro — Free QR Code Generator
 
-> QRL is a free, unlimited QR code generator and scanner. QR codes are created entirely in the visitor's browser and encode content directly — never a link that redirects through a server — so they never expire and need no account. The site is funded by directly-sold, on-site advertising rather than subscriptions.
+> QRLPro is a free, unlimited QR code generator and scanner. QR codes are created entirely in the visitor's browser and encode content directly — never a link that redirects through a server — so they never expire and need no account. The site is funded by directly-sold, on-site advertising rather than subscriptions.
 
 ## Tools
 
@@ -27,7 +27,7 @@
 
 ## About
 
-- [About QRL](https://www.qrlpro.com/about): What QRL is and how it works.
+- [About QRLPro](https://www.qrlpro.com/about): What QRLPro is and how it works.
 - [How we make money](https://www.qrlpro.com/how-we-make-money): No tracking, no redirects, no account, free forever.
 - [Advertise with us](https://www.qrlpro.com/advertise): Direct, on-site ad placements for businesses.
 - [Privacy Policy](https://www.qrlpro.com/privacy)

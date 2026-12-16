@@ -4,7 +4,7 @@ import { CONTACT_EMAIL, SITE } from "@/config/config";
 import { pageMeta } from "@/lib/seo";
 
 const T = `About ${SITE.name} — Free QR Code Generator`;
-const D = `${SITE.name} (Quick Response Link) is a free QR code generator with no sign-up. Learn how it works and how it is funded.`;
+const D = `${SITE.name} is a free QR code generator with no sign-up. Learn how it works and how it is funded.`;
 
 export const Route = createFileRoute("/about")({
   head: () => pageMeta("/about", T, D),
@@ -20,11 +20,11 @@ function AboutPage() {
       />
       <div className="max-w-3xl space-y-8 text-muted-foreground">
         <section>
-          <h2 className="text-2xl font-bold text-foreground">What QRL is</h2>
+          <h2 className="text-2xl font-bold text-foreground">What {SITE.name} is</h2>
           <p className="mt-3">
-            QRL stands for Quick Response Link. It is a free tool for turning web links, text, Wi-Fi
-            networks and WhatsApp chats into QR codes. You don't need an account, there is nothing
-            to pay, and there is no limit on how many codes you can make.
+            The name comes from QRL — Quick Response Link. {SITE.name} is a free tool for turning
+            web links, text, Wi-Fi networks and WhatsApp chats into QR codes. You don't need an
+            account, there is nothing to pay, and there is no limit on how many codes you can make.
           </p>
         </section>
         <section>

@@ -36,7 +36,7 @@ const SECTIONS: SeoSection[] = [
     heading: "Which one should you pick?",
     paragraphs: [
       "Choose static if the destination won't change, such as a menu page, a Wi-Fi network or a link to your site, or if you want a code that keeps working without any ongoing cost. Choose dynamic if you are running a campaign where you need to update the destination or measure scans.",
-      "QRL makes static codes. If your link might change, point the code at a page you control and update that page.",
+      "QRLPro makes static codes. If your link might change, point the code at a page you control and update that page.",
     ],
   },
 ];
@@ -50,7 +50,7 @@ const FAQ: [string, string][] = [
     "Can I turn a static code into a dynamic one?",
     "No. They are built differently, so you would make a new code.",
   ],
-  ["Does QRL track scans?", "No. QRL makes static codes and does not track scans."],
+  ["Does QRLPro track scans?", "No. QRLPro makes static codes and does not track scans."],
 ];
 
 function Page() {
