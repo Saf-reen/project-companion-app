@@ -3,9 +3,8 @@ import { SeoPage, type SeoSection } from "@/components/seo/SeoPage";
 import { SITE } from "@/config/config";
 import { pageMeta } from "@/lib/seo";
 
-const TITLE = `Free Wi-Fi QR Code Generator Online — No Sign-Up | ${SITE.name}`;
-const DESC =
-  "Make a Wi-Fi QR code online so guests join your network with one scan of their phone camera. Free, no sign-up, and your password never leaves your browser.";
+const TITLE = `Free Wi-Fi QR Code Generator Online | ${SITE.name}`;
+const DESC = `Create a free Wi-Fi QR code with ${SITE.name}. Share your network name and password through a scannable code so guests can connect without typing details.`;
 
 export const Route = createFileRoute("/wifi-qr-code-generator")({
   head: () => pageMeta("/wifi-qr-code-generator", TITLE, DESC),
@@ -14,48 +13,74 @@ export const Route = createFileRoute("/wifi-qr-code-generator")({
 
 const SECTIONS: SeoSection[] = [
   {
-    heading: "How to make a Wi-Fi QR code",
+    heading: "How to Create a Wi-Fi QR Code",
     paragraphs: [
-      "Enter your network name (SSID) exactly as it appears on your devices, including capital letters and spaces. Choose the security type: WPA / WPA2 / WPA3 suits most home and office routers, WEP is only for very old equipment, and No password is for open networks. Then enter the password and generate the code.",
-      "If your network hides its name, switch on the Hidden network option so phones know to look for it. Download the code and print it, or show it on a screen.",
+      "Sharing your Wi-Fi password with every visitor can become repetitive, especially when the password contains a combination of letters, numbers and special characters.",
+      "A Wi-Fi QR code offers a simpler way to share your network details. Once generated, people with compatible devices can scan the code to connect without manually entering the network information.",
+      "Step 1: Enter your Wi-Fi network name. Type your Wi-Fi network name (SSID) exactly as it appears in your router settings, paying attention to spelling, spaces and capital letters.",
+      "Step 2: Add your Wi-Fi password. Enter the password associated with your wireless network and double-check it before generating the QR code.",
+      "Step 3: Select your security type. Choose the security type used by your Wi-Fi network, such as WPA/WPA2, WEP or an open network.",
+      "Step 4: Customize your QR code. Choose your preferred colors and adjust the available size and margin settings, then preview the design before generating it.",
+      "Step 5: Generate and download. Create your Wi-Fi QR code and download the finished image. You can print it or display it digitally wherever you want to share your network access.",
     ],
   },
   {
-    heading: "How guests scan it",
+    heading: "Why Use a Wi-Fi QR Code?",
     paragraphs: [
-      "Phones from the last several years can read Wi-Fi codes with the built-in camera app. Guests open the camera, point it at the code and tap the prompt that appears. The phone then joins the network without anyone typing the password.",
+      "Sharing a wireless network doesn't need to involve reading out passwords or asking visitors to type them manually. A Wi-Fi QR code puts your network connection details into a format that compatible devices can recognize.",
+      "Easy guest access: let visitors scan a code instead of manually entering a complicated Wi-Fi password. Fewer typing mistakes: avoid common errors caused by confusing characters, capital letters and special symbols. Convenient for businesses: restaurants, cafés, hotels and offices can display a Wi-Fi QR code in a convenient location for visitors. Simple to display: print your QR code on a small card, place it on a reception desk or display it near your Wi-Fi router. No need to share the password verbally: guests can connect without asking staff or the network owner to read out the password.",
+      "Remember that anyone who can scan or photograph the QR code may be able to access the network. Only display it where sharing access is appropriate.",
     ],
   },
   {
-    heading: "Keep your password in mind",
+    heading: "Tips for Creating a Wi-Fi QR Code That Works",
     paragraphs: [
-      "A Wi-Fi code contains your password, so anyone who can scan it can join your network, and a determined person could read the password out of the code. Display it only where the people you trust can see it, and consider a separate guest network. If the code gets out, change the Wi-Fi password and make a new code.",
+      "Enter the correct network name. Your SSID must match the actual wireless network name — even a small spelling difference can prevent devices from connecting.",
+      "Check your password carefully, including uppercase letters, numbers and special symbols. Select the correct security type matching your router, since an incorrect selection may prevent successful connections.",
+      "Use clear colors and contrast between the QR pattern and its background, and leave enough margin around the code so scanning apps can identify its boundaries.",
+      "Test before displaying: scan the downloaded QR code with a compatible smartphone and confirm it connects successfully before sharing it with visitors.",
+      "Keep your network secure. Avoid displaying your main private network's QR code in public places. If possible, create a separate guest Wi-Fi network with suitable access restrictions.",
     ],
   },
   {
-    heading: "Where Wi-Fi QR codes help",
+    heading: "Where Can You Use Wi-Fi QR Codes?",
     paragraphs: [
-      "Cafés, vacation rentals, offices, waiting rooms and events all use Wi-Fi codes. A framed code by the front door or on the fridge saves you from reading out the password over and over.",
+      "Homes and apartments: create a small Wi-Fi information card for family members, friends and visitors instead of repeatedly sharing the password.",
+      "Restaurants and cafés: place a Wi-Fi QR code on tables, counters or menu holders so customers can access your guest network.",
+      "Hotels and guest houses: display Wi-Fi QR codes in guest rooms or reception areas to make network access easier for visitors.",
+      "Offices, schools and events: share guest network access with clients, visitors, students or attendees without manually explaining the connection details.",
     ],
   },
 ];
 
 const FAQ: [string, string][] = [
   [
-    "Does this work with WPA3 networks?",
-    "Choose WPA / WPA2 / WPA3 from the security list, which suits most modern routers.",
+    "How does a Wi-Fi QR code work?",
+    "A Wi-Fi QR code stores wireless network information in a standard format that compatible devices can recognize. When someone scans it, their device may offer to connect to the network without manually entering the details.",
   ],
   [
-    "Is my Wi-Fi password uploaded anywhere?",
-    "No. The code is generated in your browser, and nothing you type is sent to our servers.",
+    "Is it free to create a Wi-Fi QR code?",
+    `Yes. ${SITE.name} provides a free Wi-Fi QR code generation tool. You can enter your network details, customize the appearance and download your QR code without purchasing a subscription.`,
   ],
   [
-    "What if I change my Wi-Fi password?",
-    "The old code will stop working. Make a new code with the new password and replace the printed one.",
+    "Can I share my Wi-Fi password without telling anyone?",
+    "Yes. You can display or share your Wi-Fi QR code instead of verbally telling visitors your password. However, remember that anyone who can access the code may be able to retrieve or use the network details.",
   ],
   [
-    "Do older phones scan Wi-Fi codes?",
-    "Phones from the last several years usually can. If a phone can't, guests can still type the password in the normal way.",
+    "Does a Wi-Fi QR code expire?",
+    "A static Wi-Fi QR code has no built-in expiry date. However, it will only work while the encoded network name, password and security settings remain valid. If you change your Wi-Fi password or network name, you need to create a new QR code.",
+  ],
+  [
+    "Can iPhones and Android phones scan Wi-Fi QR codes?",
+    "Many modern Android phones and iPhones support QR code scanning. The available connection experience depends on the device, operating system version and scanning application.",
+  ],
+  [
+    "Can I print my Wi-Fi QR code?",
+    "Yes. You can download your generated QR code and print it on cards, posters, table displays or other materials. Test it after printing to make sure it scans correctly.",
+  ],
+  [
+    "Is it safe to display a Wi-Fi QR code in public?",
+    "It depends on the network you are sharing. A public QR code can allow anyone who scans it to access the encoded network. For public places, use a separate guest network with appropriate security and access restrictions.",
   ],
 ];
 
@@ -64,7 +89,7 @@ function Page() {
     <SeoPage
       path="/wifi-qr-code-generator"
       h1="Free Wi-Fi QR Code Generator"
-      intro="Let guests join your network by scanning a code instead of typing a long password. Free, with no sign-up."
+      intro={`Make connecting to Wi-Fi easier for everyone. Create a free Wi-Fi QR code with ${SITE.name} by entering your network name and password — no account registration required.`}
       initialType="wifi"
       sections={SECTIONS}
       faq={FAQ}
