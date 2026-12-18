@@ -12,7 +12,7 @@ function FaqPlain({ faq }: { faq: [string, string][] }) {
     <div className="mt-4 divide-y">
       {faq.map(([q, a]) => (
         <div key={q} className="py-4">
-          <p className="font-medium">{q}</p>
+          <h3 className="font-medium">{q}</h3>
           <p className="mt-1 text-muted-foreground">{a}</p>
         </div>
       ))}

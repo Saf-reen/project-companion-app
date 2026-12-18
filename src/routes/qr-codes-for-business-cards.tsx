@@ -17,7 +17,36 @@ const SECTIONS: SeoSection[] = [
     heading: "Create a QR Code for Your Business Card",
     paragraphs: [
       "You can create a business card QR code by entering the webpage address you want to share and adjusting the design to suit your brand.",
-      "Step 1: Choose your destination — your LinkedIn profile, portfolio, business website or another online page. Step 2: Enter the website URL in the URL field. Step 3: Customize the design — select foreground and background colors that match your business card. Step 4: Choose the size (default 512px). Step 5: Adjust the margin (default 4 modules). Step 6: Select error correction (Medium, 15%, is the default). Step 7: Add your logo if you want a branded appearance. Step 8: Generate your code. Step 9: Check the preview — scan it with your smartphone and confirm it opens the correct destination.",
+    ],
+    subsections: [
+      {
+        heading: "Step 1: Choose your destination",
+        paragraphs: ["Your LinkedIn profile, portfolio, business website or another online page."],
+      },
+      {
+        heading: "Step 2: Enter the website URL",
+        paragraphs: ["Paste the complete web address into the URL field."],
+      },
+      {
+        heading: "Step 3: Customize the design",
+        paragraphs: ["Select foreground and background colours that match your business card."],
+      },
+      {
+        heading: "Step 4–6: Size, margin and error correction",
+        paragraphs: [
+          "Choose the size (default 512px), adjust the margin (default 4 modules), and select error correction (Medium, 15%, is the default).",
+        ],
+      },
+      {
+        heading: "Step 7: Add your logo (optional)",
+        paragraphs: ["Upload a company or personal logo to give the QR code a branded appearance."],
+      },
+      {
+        heading: "Step 8–9: Generate and check the preview",
+        paragraphs: [
+          "Click Generate QR Code, then scan the generated code with your smartphone and confirm that it opens the correct destination.",
+        ],
+      },
     ],
   },
   {

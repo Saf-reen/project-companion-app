@@ -285,7 +285,7 @@ function Home() {
             {STEPS.map((s, i) => (
               <li key={s.title} className="rounded-2xl border bg-card p-6">
                 <span className="font-display text-4xl font-bold text-primary">{i + 1}</span>
-                <p className="mt-3 font-medium">{s.title}</p>
+                <h3 className="mt-3 font-medium">{s.title}</h3>
                 <p className="mt-1 text-sm text-muted-foreground">{s.text}</p>
               </li>
             ))}

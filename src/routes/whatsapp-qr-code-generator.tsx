@@ -16,34 +16,150 @@ const SECTIONS: SeoSection[] = [
     heading: "How to Create a WhatsApp QR Code",
     paragraphs: [
       "Sharing your WhatsApp number manually isn't always convenient. People may need to save your contact first or type your number before starting a conversation. A WhatsApp QR code makes this process simpler by giving people a direct way to open a chat with you.",
-      "Step 1: Enter your WhatsApp number. Add the WhatsApp phone number you want people to contact, including the correct country code, and check that the number is active on WhatsApp.",
-      "Step 2: Add an optional message. If supported, add a short greeting or enquiry message — it will appear in the chat when someone opens the link, ready for them to send.",
-      "Step 3: Customize your QR code. Choose your preferred foreground and background colors, and adjust the size and margin to suit your design.",
-      "Step 4: Preview your QR code and make sure the design is clear enough to scan.",
-      "Step 5: Generate and download your WhatsApp QR code. You can display it digitally or print it on your business materials.",
+    ],
+    subsections: [
+      {
+        heading: "Step 1: Enter your WhatsApp number",
+        paragraphs: [
+          "Add the WhatsApp phone number you want people to contact, including the correct country code, and check that the number is active on WhatsApp.",
+        ],
+      },
+      {
+        heading: "Step 2: Add an optional message",
+        paragraphs: [
+          "If supported, add a short greeting or enquiry message — it will appear in the chat when someone opens the link, ready for them to send.",
+        ],
+      },
+      {
+        heading: "Step 3: Customize your QR code",
+        paragraphs: [
+          "Choose your preferred foreground and background colors, and adjust the size and margin to suit your design.",
+        ],
+      },
+      {
+        heading: "Step 4: Preview your QR code",
+        paragraphs: ["Make sure the design is clear enough to scan."],
+      },
+      {
+        heading: "Step 5: Generate and download",
+        paragraphs: [
+          "Create your WhatsApp QR code. You can display it digitally or print it on your business materials.",
+        ],
+      },
     ],
   },
   {
     heading: "Why Use a WhatsApp QR Code?",
     paragraphs: [
       "Connecting with customers should be simple. A WhatsApp QR code gives people an easy way to reach your number without manually searching for or entering your contact details.",
-      "Make contacting you easier: people can scan your code to open a WhatsApp conversation without saving your number first. Useful for businesses: add your code to business cards, product packaging, shop displays or promotional materials. Save time: display one QR code instead of repeatedly sharing your phone number. Connect online and offline: use the same code on your website, social media graphics, brochures, posters and printed materials. Encourage customer enquiries about products, services, availability or your business.",
+    ],
+    subsections: [
+      {
+        heading: "Make contacting you easier",
+        paragraphs: [
+          "People can scan your code to open a WhatsApp conversation without saving your number first.",
+        ],
+      },
+      {
+        heading: "Useful for businesses",
+        paragraphs: [
+          "Add your code to business cards, product packaging, shop displays or promotional materials.",
+        ],
+      },
+      {
+        heading: "Save time",
+        paragraphs: ["Display one QR code instead of repeatedly sharing your phone number."],
+      },
+      {
+        heading: "Connect online and offline",
+        paragraphs: [
+          "Use the same code on your website, social media graphics, brochures, posters and printed materials.",
+        ],
+      },
+      {
+        heading: "Encourage customer enquiries",
+        paragraphs: [
+          "Give potential customers a convenient way to ask about products, services, availability or your business.",
+        ],
+      },
     ],
   },
   {
     heading: "Tips for Creating a WhatsApp QR Code That Works",
-    paragraphs: [
-      "Check your phone number carefully and make sure it includes the appropriate country code — an incorrect number may direct visitors to the wrong contact or prevent the chat from opening.",
-      'Use an active WhatsApp account so visitors can actually reach you, and keep any pre-filled message short and friendly, for example "Hello, I\'d like to know more about your services."',
-      "Choose readable colors with good contrast between the QR pattern and its background, and test the code with another smartphone before printing it.",
-      "If you're using the code on a poster, business card or shop display, make sure it is large enough to scan comfortably.",
+    paragraphs: [],
+    subsections: [
+      {
+        heading: "Check your phone number",
+        paragraphs: [
+          "Make sure it includes the appropriate country code — an incorrect number may direct visitors to the wrong contact or prevent the chat from opening.",
+        ],
+      },
+      {
+        heading: "Use an active WhatsApp account",
+        paragraphs: [
+          "The phone number should be registered and available on WhatsApp so visitors can reach you.",
+        ],
+      },
+      {
+        heading: "Keep your message simple",
+        paragraphs: [
+          'If your generator supports pre-filled messages, use a short and friendly greeting, for example "Hello, I\'d like to know more about your services."',
+        ],
+      },
+      {
+        heading: "Choose readable colors",
+        paragraphs: [
+          "Use good contrast between the QR code pattern and its background. Avoid color combinations that make scanning difficult.",
+        ],
+      },
+      {
+        heading: "Test before printing",
+        paragraphs: [
+          "Scan the QR code with another smartphone and confirm that it opens the intended WhatsApp conversation.",
+        ],
+      },
+      {
+        heading: "Place it where people can see it",
+        paragraphs: [
+          "If you're using the code on a poster, business card or shop display, make sure it is large enough to scan comfortably.",
+        ],
+      },
     ],
   },
   {
     heading: "Where Can You Use WhatsApp QR Codes?",
-    paragraphs: [
-      "Retail shops can display a code near the billing counter so customers can contact the store about products or availability. Restaurants and cafés can use it for enquiries, reservations or other information.",
-      "Business cards can include a WhatsApp QR code so professional contacts can start a conversation without manually entering a number. Product packaging can give customers a way to contact a business for questions, support or feedback. Social media promotions and events or exhibitions can also use a code so people can move from viewing content to starting a conversation.",
+    paragraphs: [],
+    subsections: [
+      {
+        heading: "Retail shops",
+        paragraphs: [
+          "Display a QR code near the billing counter so customers can contact your store about products, availability or future purchases.",
+        ],
+      },
+      {
+        heading: "Restaurants and cafés",
+        paragraphs: [
+          "Let customers contact your restaurant for enquiries, reservations or other information.",
+        ],
+      },
+      {
+        heading: "Business cards",
+        paragraphs: [
+          "Add a WhatsApp QR code so professional contacts can start a conversation without manually entering your number.",
+        ],
+      },
+      {
+        heading: "Product packaging",
+        paragraphs: [
+          "Give customers a simple way to contact your business for product questions, support or feedback.",
+        ],
+      },
+      {
+        heading: "Social media promotions, events and exhibitions",
+        paragraphs: [
+          "Include your code in promotional designs, or display it at your booth so visitors can contact you after meeting your team.",
+        ],
+      },
     ],
   },
 ];

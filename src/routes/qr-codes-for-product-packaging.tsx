@@ -50,9 +50,36 @@ const SECTIONS: SeoSection[] = [
   },
   {
     heading: "Where Can You Place QR Codes on Product Packaging?",
-    paragraphs: [
-      "Product boxes: place the code on a side or back panel where customers can easily find and scan it. Bottles and jars: use a flat label area that doesn't wrap too tightly around the container. Food packaging: link to additional ingredient, allergen, storage or product information, making sure all mandatory label information remains visible and compliant with applicable regulations.",
-      "Electronic products can link to setup instructions, user manuals, troubleshooting guides and warranty information. Clothing and accessories can share care instructions, material details or brand resources. Cosmetic products can link to usage guidance, ingredients and customer support.",
+    paragraphs: [],
+    subsections: [
+      {
+        heading: "Product boxes",
+        paragraphs: [
+          "Place the code on a side or back panel where customers can easily find and scan it.",
+        ],
+      },
+      {
+        heading: "Bottles and jars",
+        paragraphs: ["Use a flat label area that doesn't wrap too tightly around the container."],
+      },
+      {
+        heading: "Food packaging",
+        paragraphs: [
+          "Link to additional ingredient, allergen, storage or product information, making sure all mandatory label information remains visible and compliant with applicable regulations.",
+        ],
+      },
+      {
+        heading: "Electronic products",
+        paragraphs: [
+          "Provide access to setup instructions, user manuals, troubleshooting guides and warranty information.",
+        ],
+      },
+      {
+        heading: "Clothing, accessories and cosmetic products",
+        paragraphs: [
+          "Share care instructions, material details, brand resources, usage guidance, ingredients or customer support.",
+        ],
+      },
     ],
   },
 ];

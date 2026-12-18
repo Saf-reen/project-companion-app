@@ -16,11 +16,36 @@ const SECTIONS: SeoSection[] = [
     heading: "How to Turn Text into a QR Code",
     paragraphs: [
       "Sharing written information doesn't always require a website or an online document. Sometimes you just want someone to read a short message or a useful piece of information.",
-      "Step 1: Select the Text option. Open the QR code generator and choose the Text tab.",
-      "Step 2: Enter your text. Type or paste the message, note, instruction or other information you want to share, and review it to make sure everything is correct.",
-      "Step 3: Customize your QR code. Choose your preferred foreground and background colors, and adjust the size and margin to match your requirements.",
-      "Step 4: Choose the error correction level. A higher level can help the QR code remain readable when part of it is damaged, but it also reduces the amount of information that can fit inside the code.",
-      "Step 5: Generate and download. Create your code, preview the result and download it in PNG or SVG format. Once downloaded, you can share it digitally or include it in printed materials.",
+    ],
+    subsections: [
+      {
+        heading: "Step 1: Select the Text option",
+        paragraphs: ["Open the QR code generator and choose the Text tab."],
+      },
+      {
+        heading: "Step 2: Enter your text",
+        paragraphs: [
+          "Type or paste the message, note, instruction or other information you want to share, and review it to make sure everything is correct.",
+        ],
+      },
+      {
+        heading: "Step 3: Customize your QR code",
+        paragraphs: [
+          "Choose your preferred foreground and background colors, and adjust the size and margin to match your requirements.",
+        ],
+      },
+      {
+        heading: "Step 4: Choose the error correction level",
+        paragraphs: [
+          "A higher level can help the QR code remain readable when part of it is damaged, but it also reduces the amount of information that can fit inside the code.",
+        ],
+      },
+      {
+        heading: "Step 5: Generate and download",
+        paragraphs: [
+          "Create your code, preview the result and download it in PNG or SVG format. Once downloaded, you can share it digitally or include it in printed materials.",
+        ],
+      },
     ],
   },
   {
@@ -34,14 +59,56 @@ const SECTIONS: SeoSection[] = [
     heading: "Text QR Code or Link QR Code: Which Should You Choose?",
     paragraphs: [
       "A text QR code stores the actual words or information inside the code, and the text is displayed on the scanner's device. A link QR code stores a website address, and the device offers to open the corresponding webpage.",
-      "Choose a text QR code when you want to share a short message or instruction, display a product reference or serial number, share information without requiring an internet connection, or let people read or copy information directly. Choose a link QR code when you want people to visit a website, open an online form, reach a digital menu, or access an online portfolio or resource.",
+    ],
+    subsections: [
+      {
+        heading: "Choose a text QR code when",
+        paragraphs: [
+          "You want to share a short message or instruction, need to display a product reference or serial number, want to share information without requiring an internet connection, or want people to read or copy information directly from the code.",
+        ],
+      },
+      {
+        heading: "Choose a link QR code when",
+        paragraphs: [
+          "You want people to visit a website, open an online form or landing page, reach a digital menu, or access an online portfolio or resource.",
+        ],
+      },
     ],
   },
   {
     heading: "Where Can You Use Text QR Codes?",
-    paragraphs: [
-      "Product labels and inventory: share short product references, inventory identifiers or internal item information. Instructions and notices: place codes on notice boards, equipment or printed documents to make instructions easier to access.",
-      "Classrooms and educational activities: teachers can share short questions, learning prompts, vocabulary exercises or classroom activities. Events and exhibitions: share short messages, event instructions, reference details or activity information with visitors. Coupons and promotional materials, and simple QR-based puzzles or clues, are also common uses.",
+    paragraphs: [],
+    subsections: [
+      {
+        heading: "Product labels and inventory",
+        paragraphs: [
+          "Share short product references, inventory identifiers or internal item information.",
+        ],
+      },
+      {
+        heading: "Instructions and notices",
+        paragraphs: [
+          "Place codes on notice boards, equipment or printed documents to make instructions easier to access.",
+        ],
+      },
+      {
+        heading: "Classrooms and educational activities",
+        paragraphs: [
+          "Teachers can share short questions, learning prompts, vocabulary exercises or classroom activities.",
+        ],
+      },
+      {
+        heading: "Events and exhibitions",
+        paragraphs: [
+          "Share short messages, event instructions, reference details or activity information with visitors.",
+        ],
+      },
+      {
+        heading: "Coupons, promotional materials and puzzles",
+        paragraphs: [
+          "Encode a short promotional message or coupon reference, or create simple QR-based puzzles and clues for games and activities.",
+        ],
+      },
     ],
   },
 ];

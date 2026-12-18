@@ -18,11 +18,38 @@ const SECTIONS: SeoSection[] = [
     heading: "How to Read a QR Code Online",
     paragraphs: [
       `You don't always need a separate mobile application to read a QR code. With ${SITE.name}, you can scan a code using your camera or upload an existing QR code image from your device.`,
-      'Step 1: Choose your scanning method. Select "Scan with Camera" to use your device\'s camera, or choose "Upload an Image" if you already have a QR code saved as a photo or screenshot.',
-      "Step 2: Allow camera access. If you're using the camera option, allow browser permission to access your camera and point it towards the QR code, keeping it clearly visible.",
-      "Step 3: Upload an image if needed. If you don't have access to a camera, upload an image containing the QR code — a clear photo or screenshot gives better decoding results.",
-      `Step 4: View the decoded result. Once the QR code is recognized, ${SITE.name} displays the information stored inside it.`,
-      'Step 5: Open or copy the result. For a website link, use the "Open Link" option to visit it. For plain text or other information, use "Copy" to save the decoded content. Always check an unfamiliar link before opening it.',
+    ],
+    subsections: [
+      {
+        heading: "Step 1: Choose your scanning method",
+        paragraphs: [
+          'Select "Scan with Camera" to use your device\'s camera, or choose "Upload an Image" if you already have a QR code saved as a photo or screenshot.',
+        ],
+      },
+      {
+        heading: "Step 2: Allow camera access",
+        paragraphs: [
+          "If you're using the camera option, allow browser permission to access your camera and point it towards the QR code, keeping it clearly visible.",
+        ],
+      },
+      {
+        heading: "Step 3: Upload an image if needed",
+        paragraphs: [
+          "If you don't have access to a camera, upload an image containing the QR code — a clear photo or screenshot gives better decoding results.",
+        ],
+      },
+      {
+        heading: "Step 4: View the decoded result",
+        paragraphs: [
+          `Once the QR code is recognized, ${SITE.name} displays the information stored inside it.`,
+        ],
+      },
+      {
+        heading: "Step 5: Open or copy the result",
+        paragraphs: [
+          'For a website link, use the "Open Link" option to visit it. For plain text or other information, use "Copy" to save the decoded content. Always check an unfamiliar link before opening it.',
+        ],
+      },
     ],
   },
   {

@@ -17,7 +17,40 @@ const SECTIONS: SeoSection[] = [
     heading: "Create a QR Code for Your Restaurant Menu",
     paragraphs: [
       "Creating a restaurant menu QR code is straightforward. First, upload your menu online and copy its web address, then enter that link into the generator above.",
-      "Step 1: Prepare your menu link — upload your restaurant menu to your website or a file-sharing service and copy its public link. Step 2: Enter the website URL into the URL field. Step 3: Customize the design — adjust the foreground and background colors to suit your restaurant branding. Step 4: Choose the size (default 512px). Step 5: Set the margin (default 4 modules). Step 6: Select error correction (default Medium, 15%). Step 7: Add your logo if you want to personalize the design. Step 8: Generate your QR code. Step 9: Check the preview and test it with a smartphone before printing.",
+    ],
+    subsections: [
+      {
+        heading: "Step 1: Prepare your menu link",
+        paragraphs: [
+          "Upload your restaurant menu to your website or a file-sharing service and copy its public link.",
+        ],
+      },
+      {
+        heading: "Step 2: Enter the website URL",
+        paragraphs: ["Paste the menu address into the URL field of the QR code generator."],
+      },
+      {
+        heading: "Step 3: Customize the design",
+        paragraphs: [
+          "Adjust the foreground and background colours to suit your restaurant branding.",
+        ],
+      },
+      {
+        heading: "Step 4–6: Size, margin and error correction",
+        paragraphs: [
+          "Choose the size (default 512px), set the margin (default 4 modules), and select error correction (default Medium, 15%).",
+        ],
+      },
+      {
+        heading: "Step 7: Add your logo (optional)",
+        paragraphs: ["Upload your restaurant logo if you want to personalize the design."],
+      },
+      {
+        heading: "Step 8–9: Generate and check the preview",
+        paragraphs: [
+          "Click Generate QR Code, review the result and test it with a smartphone before printing.",
+        ],
+      },
     ],
   },
   {
@@ -30,8 +63,35 @@ const SECTIONS: SeoSection[] = [
   {
     heading: "Where Should You Display Your Restaurant QR Code?",
     paragraphs: [
-      "The placement of your QR code can influence how easily customers notice and scan it. Dining tables: place a small QR code stand or table tent where customers can easily reach it. Restaurant counter: display the code for takeaway customers and quick orders. Entrance area: add a code near the entrance so people can check the menu before choosing to dine. Window displays: make the menu accessible to people walking past. Takeaway packaging: include a code linking to your menu or other restaurant information.",
-      'Add a short instruction below the code, such as "Scan to View Our Menu," to help customers understand what they will access. The code does not need to be oversized — choose dimensions suitable for the scanning distance and display space, and test a printed sample before producing multiple copies.',
+      "The placement of your QR code can influence how easily customers notice and scan it.",
+    ],
+    subsections: [
+      {
+        heading: "Dining tables",
+        paragraphs: [
+          "Place a small QR code stand or table tent where customers can easily reach it.",
+        ],
+      },
+      {
+        heading: "Restaurant counter",
+        paragraphs: ["Display the code for takeaway customers and visitors placing quick orders."],
+      },
+      {
+        heading: "Entrance area",
+        paragraphs: [
+          "Add a QR code near the entrance so people can check the menu before choosing to dine.",
+        ],
+      },
+      {
+        heading: "Window displays",
+        paragraphs: ["Make the menu accessible to people walking past your restaurant."],
+      },
+      {
+        heading: "Takeaway packaging",
+        paragraphs: [
+          'Include a QR code that links to your menu or other restaurant information. Add a short instruction below the code, such as "Scan to View Our Menu," to help customers understand what they will access. The code does not need to be oversized — choose dimensions suitable for the scanning distance and display space, and test a printed sample before producing multiple copies.',
+        ],
+      },
     ],
   },
   {

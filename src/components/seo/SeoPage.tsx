@@ -7,9 +7,16 @@ import { Button } from "@/components/ui/button";
 import { GENERATOR_PAGES, GUIDE_PAGES, TOOL_PAGES, USE_CASE_PAGES } from "@/config/pages";
 import type { QrType } from "@/types";
 
+export interface SeoSubsection {
+  heading: string;
+  paragraphs: string[];
+}
+
 export interface SeoSection {
   heading: string;
   paragraphs: string[];
+  /** Optional h3 subsections nested under this section's h2 heading. */
+  subsections?: SeoSubsection[];
 }
 
 /**
@@ -53,6 +60,16 @@ export function SeoPage({
               <p key={i} className="mt-3 text-muted-foreground">
                 {p}
               </p>
+            ))}
+            {s.subsections?.map((sub) => (
+              <div key={sub.heading} className="mt-5">
+                <h3 className="text-lg font-semibold">{sub.heading}</h3>
+                {sub.paragraphs.map((p, i) => (
+                  <p key={i} className="mt-2 text-muted-foreground">
+                    {p}
+                  </p>
+                ))}
+              </div>
             ))}
           </section>
         ))}
