@@ -3,9 +3,9 @@ import { SeoPage, type SeoSection } from "@/components/seo/SeoPage";
 import { SITE } from "@/config/config";
 import { pageMeta } from "@/lib/seo";
 
-const TITLE = `QR Codes for Business Cards: Free Generator & Placement Tips | ${SITE.name}`;
+const TITLE = `QR Code for Business Cards – Free Generator Online | ${SITE.name}`;
 const DESC =
-  "Add a QR code to your business card that opens your LinkedIn, website or contact details. Free generator, no sign-up, works on any printer.";
+  "Create a free QR code for your business card. Share your LinkedIn, website or portfolio with one scan. Customize and download with QRLPro.";
 
 export const Route = createFileRoute("/qr-codes-for-business-cards")({
   head: () => pageMeta("/qr-codes-for-business-cards", TITLE, DESC),
@@ -14,29 +14,38 @@ export const Route = createFileRoute("/qr-codes-for-business-cards")({
 
 const SECTIONS: SeoSection[] = [
   {
-    heading: "What to link the code to",
+    heading: "Create a QR Code for Your Business Card",
     paragraphs: [
-      "The most useful target depends on what you want the other person to do next. A LinkedIn profile works well if you want to stay connected professionally. A personal website or portfolio suits freelancers and anyone whose work speaks for itself. A direct link to book a meeting (a Calendly-style page) cuts out the back-and-forth of finding a time.",
-      "Whichever you choose, paste that page's address into the generator above and test the result with your own phone before you send the card to print.",
+      "You can create a business card QR code by entering the webpage address you want to share and adjusting the design to suit your brand.",
+      "Step 1: Choose your destination — your LinkedIn profile, portfolio, business website or another online page. Step 2: Enter the website URL in the URL field. Step 3: Customize the design — select foreground and background colors that match your business card. Step 4: Choose the size (default 512px). Step 5: Adjust the margin (default 4 modules). Step 6: Select error correction (Medium, 15%, is the default). Step 7: Add your logo if you want a branded appearance. Step 8: Generate your code. Step 9: Check the preview — scan it with your smartphone and confirm it opens the correct destination.",
     ],
   },
   {
-    heading: "Contact details without a link",
+    heading: "What Should You Link to Your Business Card QR Code?",
     paragraphs: [
-      "If you'd rather the code add your phone number and email straight to someone's contacts instead of opening a web page, use our text QR code generator and format the content as a vCard, or simply put your name, number and email as plain text — most phones will offer to save it as a contact when scanned.",
+      "The best destination depends on the kind of connection you want to build. A LinkedIn profile helps new contacts connect with you and learn about your professional experience. A personal website shares your background, services, achievements and other important information. An online portfolio gives potential clients or employers a convenient way to explore your previous work.",
+      "An appointment booking page lets customers or partners view your available meeting times, while a company website directs visitors to your organization's services and contact information. Choose a destination that's easy to navigate on a mobile phone, and scan the QR code to check that the page opens correctly before printing your cards.",
     ],
   },
   {
-    heading: "Where to place it on the card",
+    heading: "Share Contact Details Without Opening a Website",
     paragraphs: [
-      "Leave the code a clear, unobstructed square on the card — the back is the usual spot, since the front stays for your name and title. Keep a quiet margin of plain background around it; a code crowded right up against text or edges fails to scan more often than one with breathing room.",
-      "At business-card size, print the code at least 1.5 cm (roughly 0.6 inch) across. Smaller than that, phone cameras start to struggle, especially in low light at a conference or a dim restaurant.",
+      "Not everyone wants to direct visitors to a website. Sometimes the main purpose of a business card is simply to share a person's name, phone number and email address. A text QR code can store contact information — full name, job title, phone number, email, company name and website — in a format that compatible smartphone applications can recognize.",
+      "A properly formatted vCard (VCF) contains structured contact information that compatible devices and applications may offer to save as a contact. Try our Text to QR Code Generator to create a code containing text or formatted contact information, and make sure the reader supports the format you choose before printing it.",
     ],
   },
   {
-    heading: "One code works for the whole print run",
+    heading: "Where Should You Place the QR Code on a Business Card?",
     paragraphs: [
-      "Because the code is static, you only need to generate it once — the same code goes on every card in the batch, whether that's 50 or 5,000. If your role, number or LinkedIn URL changes later, that batch of cards is done; print a new one with a fresh code rather than trying to edit what's already printed.",
+      "A well-positioned QR code should be easy to notice without taking attention away from your name, designation and other important details. Use the back of the card to keep the front focused on your name and company details, leave enough clear space around the pattern, and choose a size large enough for smartphone cameras to read comfortably.",
+      "Maintain good contrast (dark patterns on light backgrounds generally scan more easily), avoid unnecessary decoration close to the code, and test before printing. For a standard business card, a code around 1.5–2 cm wide can be a useful starting point, but the ideal size depends on its complexity, printing quality and scanning conditions.",
+    ],
+  },
+  {
+    heading: "Use the Same QR Code Across Your Entire Print Batch",
+    paragraphs: [
+      "One advantage of a static QR code is that you can use the same design across all your business cards — whether you're printing 100 or 1,000 cards, generate the code once and include the same image on every card.",
+      "However, static QR codes store their information directly. If your phone number, website address, LinkedIn profile or other encoded details change, the existing printed code cannot be edited — you'll need to generate a new one for your next batch. One useful approach is to link your code to a professional profile page you control, so you can update the information there while keeping its web address unchanged.",
     ],
   },
 ];
@@ -44,19 +53,27 @@ const SECTIONS: SeoSection[] = [
 const FAQ: [string, string][] = [
   [
     "What should a business card QR code link to?",
-    "Whatever you'd want someone to see next: your LinkedIn, a portfolio site, or a booking page. There's no single right answer — it depends on your work.",
+    "You can link it to your LinkedIn profile, company website, online portfolio, digital contact page or appointment booking page. Choose a destination that gives the person receiving your card useful information about you or your business.",
   ],
   [
-    "Can the code save my contact details directly to someone's phone?",
-    "Yes, if you encode your details as a vCard or plain contact text instead of a link, using the text QR code generator.",
+    "Can the QR code save my contact details directly to someone's phone?",
+    "Yes, if the code contains properly formatted vCard information and the scanning device or application supports it. Compatible phones may display an option to add the details to their contacts. Plain text containing a phone number or email address does not always create a ready-to-save contact.",
   ],
   [
-    "How small can the code be on a business card?",
-    "About 1.5 cm (0.6 inch) across is a safe minimum. Test a printed sample with your own phone before ordering the full batch.",
+    "How small can a QR code be on a business card?",
+    "A printed QR code around 1.5–2 cm wide can be a reasonable starting point for many business cards. However, the required dimensions depend on the amount of encoded information, design complexity and print quality. Always test a physical sample before printing in bulk.",
   ],
   [
-    "Does the code expire or stop working after a while?",
-    "No. It's a static code with your link encoded directly into it, so it keeps working for as long as the destination page does.",
+    "Does a business card QR code expire?",
+    "A static QR code does not have an automatic expiry date. It can continue working as long as the encoded destination remains available. If the linked website or profile is removed or changed, the original code may no longer provide the expected result.",
+  ],
+  [
+    "Can I add my company logo to the business card QR code?",
+    `Yes. ${SITE.name} provides an optional logo upload feature. You can add your personal or company logo to customize the appearance. Keep it appropriately sized and test the final QR code before printing.`,
+  ],
+  [
+    "Can I use the same QR code on digital and printed business cards?",
+    "Yes. You can use the downloaded QR code image on printed business cards, digital business cards, email signatures and other materials. Make sure the image remains sharp and large enough to scan.",
   ],
 ];
 
@@ -64,8 +81,8 @@ function Page() {
   return (
     <SeoPage
       path="/qr-codes-for-business-cards"
-      h1="QR Codes for Business Cards"
-      intro="Link your card to a LinkedIn profile, portfolio or booking page with one scan. Free generator, print-ready, and it never expires."
+      h1="QR Codes for Business Cards: Share Your Contact Details with One Scan"
+      intro="Make your business card more useful by adding a QR code that connects people to your professional information — your LinkedIn profile, personal website, online portfolio or booking page — with one scan."
       initialType="url"
       sections={SECTIONS}
       faq={FAQ}

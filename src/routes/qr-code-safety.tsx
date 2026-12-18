@@ -5,7 +5,7 @@ import { pageMeta } from "@/lib/seo";
 
 const TITLE = `Are QR Codes Safe? How to Avoid QR Code Scams | ${SITE.name}`;
 const DESC =
-  "QR codes are safe to scan if you check where they lead. Learn how QR code scams work and how to protect yourself.";
+  "Learn how to identify QR code scams, avoid fake links, protect personal information and scan QR codes safely with these practical tips.";
 
 export const Route = createFileRoute("/qr-code-safety")({
   head: () => pageMeta("/qr-code-safety", TITLE, DESC),
@@ -14,28 +14,39 @@ export const Route = createFileRoute("/qr-code-safety")({
 
 const SECTIONS: SeoSection[] = [
   {
-    heading: "How QR code scams work",
+    heading: "How Do QR Code Scams Work?",
     paragraphs: [
-      "Scammers sometimes stick a fake QR code over a real one, for example on a parking meter, a poster or a restaurant table. Others send codes in emails and messages. The code leads to a fake page that asks for payment details, passwords or an app install. This is sometimes called quishing, short for QR phishing.",
+      'QR code scams happen when someone creates or replaces a QR code to send people to a fraudulent website or unwanted destination. These scams are sometimes called "quishing," a term used for phishing attacks that involve QR codes.',
+      "Common tactics include fake stickers placed over a genuine code at a parking meter, restaurant table, shop or notice board; fraudulent payment pages designed to collect banking details; phishing messages sent by email or messaging app; fake login pages that mimic a genuine service; and unwanted downloads of unfamiliar apps or files. The QR code itself is just a way of storing information — the main risk comes from the destination it directs you to and the actions you take after scanning.",
     ],
   },
   {
-    heading: "Check before you open",
+    heading: "Check a QR Code Before Opening the Link",
     paragraphs: [
-      "Your phone shows the web address before it opens. Read it. Look for spelling tricks, extra words or an address that doesn't match the business. A padlock or https:// at the start does not prove a site is trustworthy, because scam sites can use it too.",
-      "Be careful when a code asks you to log in, pay, or install something you didn't expect. If in doubt, type the company's address yourself instead.",
+      "Before visiting a website from a QR code, take a moment to examine the address displayed on your phone. Read the website address and check whether the domain matches the business or organization you expect, and look for unusual spelling, extra letters or altered brand names.",
+      "Be cautious with unfamiliar or shortened links you can't verify, and check the website carefully for unusual requests or unnecessary personal information fields. A padlock or HTTPS does not automatically make a site genuine or safe. Verify recipient and payment details through a trusted source before making a payment, and if a destination looks unfamiliar, close the page rather than entering personal or financial information — type the company's address yourself when in doubt.",
     ],
   },
   {
-    heading: "Look at the code itself",
+    heading: "Inspect QR Codes in Public Places",
     paragraphs: [
-      "In public places, check that the code isn't a sticker placed on top of another one. If a code is on a parking meter, a package or a letter you weren't expecting, be careful before you scan it.",
+      "QR codes are commonly displayed in restaurants, shopping centres, parking areas, public transport locations and event spaces. Because they're accessible to everyone, they can sometimes be targeted by scammers.",
+      "Before scanning a code in public, look for stickers that appear placed over the original code, check whether the printed code looks damaged, altered or out of place, compare it with other official information displayed nearby, and be careful if a payment code looks different from the one normally used by the business. A genuine-looking poster or payment display does not guarantee the attached QR code is legitimate — always verify the destination before taking action.",
     ],
   },
   {
-    heading: "If you make QR codes for others",
+    heading: "What to Do If You Accidentally Scan a Suspicious QR Code",
     paragraphs: [
-      "Print your web address in words under the code so people can check it. Keep the code in a place where it can't easily be covered. Because QRLPro codes are static, nothing about them can be changed later by us or by anyone else.",
+      "Scanning a suspicious QR code does not automatically mean your phone has been compromised — the level of risk depends on what happened after the scan. Close the webpage if it looks suspicious, and don't enter passwords, banking details or personal information.",
+      "Avoid downloading files or installing apps from unfamiliar sources. If you entered a password, change it using the official website or app. If you shared payment information, contact your bank or payment provider immediately and monitor your accounts for unfamiliar transactions.",
+      "In India, you can report suspected financial cyber fraud through the National Cyber Crime Reporting Portal (cybercrime.gov.in) or by calling the cybercrime helpline at 1930.",
+    ],
+  },
+  {
+    heading: "Tips for Creating Safer QR Codes for Your Business",
+    paragraphs: [
+      "If you create QR codes for customers, visitors or employees, you also have a responsibility to make them easy to identify and use. Display the destination clearly (print the web address or a short description beneath the code), link only to trusted destinations you control or have permission to share, and protect printed codes from unauthorized stickers or replacements.",
+      `Scan the final design with different smartphones before distributing it, give clear instructions about what the code does, and review your printed materials regularly. ${SITE.name} generates static QR codes — the encoded information is fixed when the code is created, and there is no service here for remotely changing the destination afterward. However, the website or service linked by the code may still change or become unavailable over time.`,
     ],
   },
 ];
@@ -43,15 +54,23 @@ const SECTIONS: SeoSection[] = [
 const FAQ: [string, string][] = [
   [
     "Can scanning a QR code hack my phone?",
-    "Scanning alone only reads the code. The risk comes from the page it opens, so don't enter passwords or payment details on a page you don't trust.",
+    "Simply scanning a QR code does not normally give someone direct access to your phone. The risk usually comes from what happens next, such as visiting a fraudulent website, sharing confidential information, downloading an unsafe file or installing a suspicious application. Check the destination before opening it and avoid taking actions you don't trust.",
   ],
   [
-    "How can I tell where a code leads?",
-    "Your phone shows the web address before it opens. Read it before you tap.",
+    "How can I tell where a QR code leads?",
+    "After scanning, your smartphone will generally display a link or notification before opening the destination. Read the website address carefully and check the domain for unusual spelling or unfamiliar names. If the destination looks suspicious, don't open it.",
   ],
   [
-    "Are the codes made with QRLPro safe?",
-    "Codes made here contain only what you type, with no tracking or redirect through our servers.",
+    "Are the QR codes made with this site safe?",
+    `${SITE.name} creates QR codes from the information entered by the user. The safety of a generated code depends on the destination or content you choose to encode. If you enter a trusted website address, the QR code will direct scanners to that address. Always review your information before generating and sharing a code.`,
+  ],
+  [
+    "Can a QR code contain a virus?",
+    "A QR code is a way to store information, not a program that automatically installs a virus. However, it can direct someone to a malicious website or an unsafe download. Avoid installing unfamiliar applications or files from links you receive through untrusted QR codes.",
+  ],
+  [
+    "Is it safe to make payments using QR codes?",
+    "QR code payments can be convenient, but you should always verify the recipient's name and payment details before confirming a transaction. Do not scan unfamiliar payment codes or approve unexpected payment requests.",
   ],
 ];
 
@@ -60,7 +79,7 @@ function Page() {
     <SeoPage
       path="/qr-code-safety"
       h1="Are QR Codes Safe? How to Avoid QR Code Scams"
-      intro="A QR code is just a way to carry a link, so the risk depends on where the link leads. Here is how to scan with confidence."
+      intro="QR codes are a convenient way to access websites, make payments, view digital menus and share information, but not every code leads to a trustworthy destination. Understanding the risks and knowing what to check can help you use QR codes more safely."
       sections={SECTIONS}
       faq={FAQ}
     />

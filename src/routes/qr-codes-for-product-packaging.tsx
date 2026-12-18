@@ -3,9 +3,9 @@ import { SeoPage, type SeoSection } from "@/components/seo/SeoPage";
 import { SITE } from "@/config/config";
 import { pageMeta } from "@/lib/seo";
 
-const TITLE = `QR Codes for Product Packaging & Labels: Free Generator | ${SITE.name}`;
+const TITLE = `QR Code for Product Packaging & Labels | ${SITE.name}`;
 const DESC =
-  "Add a QR code to product packaging for instructions, ingredients, warranty registration or reviews. Free, print-ready, and it never expires.";
+  "Create free QR codes for product packaging and labels. Share product instructions, videos, warranty details and other useful information with customers.";
 
 export const Route = createFileRoute("/qr-codes-for-product-packaging")({
   head: () => pageMeta("/qr-codes-for-product-packaging", TITLE, DESC),
@@ -14,29 +14,45 @@ export const Route = createFileRoute("/qr-codes-for-product-packaging")({
 
 const SECTIONS: SeoSection[] = [
   {
-    heading: "What shoppers actually scan a product code for",
+    heading: "What Can Customers Access Through a Product QR Code?",
     paragraphs: [
-      "On packaging, a QR code earns its space by doing something the label itself can't: longer instructions than fit in print, a video showing how to assemble or use the product, a warranty registration form, allergen or ingredient detail for a small package, or a link to leave a review after they've used it. A code that just repeats your homepage address rarely gets scanned twice.",
-      "Pick one clear job for the code and put that address into the generator above. If you need more than one destination, a simple landing page with a few links works better than trying to fit several codes on one package.",
+      "Product packaging has limited space, so it's not always possible to include every instruction, specification or support detail on a printed label. A QR code gives you another way to share information, linking to a webpage containing product instructions, how-to videos, warranty registration, ingredient and allergen information, customer support, or customer reviews.",
+      "Choose a destination that gives customers a clear benefit. If you have several resources to share, create one landing page that organizes all the links instead of printing multiple QR codes on the same package.",
     ],
   },
   {
-    heading: "Printing at the size packaging allows",
+    heading: "How to Create a QR Code for Product Labels",
     paragraphs: [
-      "Packaging often leaves far less room than a poster or flyer, so test the code at the actual size it'll be printed before committing to a full production run. As a rule of thumb, print a code no smaller than about 1.5–2 cm (0.6–0.8 inch) across, and larger still if the material is glossy, curved, or likely to be scanned under poor light such as a dim stockroom or delivery van.",
-      "On curved surfaces like bottles or tubs, keep the code on the flattest available area, since a code wrapped around a strong curve distorts and scans less reliably.",
+      "Prepare the webpage URL you want customers to visit, then open the QR code generator and select the URL option.",
+      "Enter your product information page or destination link, customize the foreground and background colours, adjust the size and margin according to your packaging design, keep the error correction setting suitable for your design, and upload an optional logo if required. Select Generate QR Code, check the live preview, download the code and add it to your packaging artwork. Before sending the design for mass printing, test the downloaded code with different smartphones.",
     ],
   },
   {
-    heading: "Durability and error correction",
+    heading: "Choose the Right QR Code Size for Packaging",
     paragraphs: [
-      "Packaging gets handled, dropped, shrink-wrapped and sometimes left in a damp warehouse. Raise the code's error correction to Quartile or High in the Customize panel so it still scans even if part of it gets scuffed, creased, or covered by a price sticker. This makes the code itself slightly denser, so recheck the minimum print size afterward.",
+      "Product labels and packaging come in different shapes and sizes. A code that works well on a large box may be difficult to scan when printed on a small bottle label. A size of around 1.5–2 cm (0.6–0.8 inches) can be a starting point for compact packaging, but it's not a universal minimum — the best size depends on the amount of information encoded, printing quality, surface material and scanning distance.",
+      "Leave enough clear space around the code, use strong contrast between the pattern and background, avoid placing text or graphics over it, and test the code after printing at its actual size. Make it larger when customers need to scan from a distance. For bottles, jars and other curved containers, place the code on the flattest available section, since a code printed across a sharply curved surface can be harder for smartphone cameras to read.",
     ],
   },
   {
-    heading: "One code across a whole production run",
+    heading: "Make Your QR Code Suitable for Handling and Storage",
     paragraphs: [
-      "Because this is a static code, one code works across the entire run of a product, whether that's a thousand units or a hundred thousand, as long as it points to a page you control and plan to keep live. If the product gets a major update, consider a new code with the revision, so returning customers who kept an old box don't land on an out-of-date page.",
+      "Product packaging can pass through several stages before reaching a customer — it may be transported, stored, handled or exposed to moisture and friction. A QR code should remain clear and readable throughout this process.",
+      `Use good-quality printing so the pattern has sharp edges, avoid low-contrast colour combinations, and don't place the code where folds, seals or packaging joints may interfere with it, or where stickers are likely to cover it. ${SITE.name} currently provides Medium (15%) error correction — keep the QR code clean and undamaged, and test it after printing. Error correction can help with some minor damage, but it cannot guarantee scanning if a large part of the code is obscured.`,
+    ],
+  },
+  {
+    heading: "Use One QR Code Across a Product Batch",
+    paragraphs: [
+      `If the same product information applies to every unit in a production batch, you can use one QR code across all the packages — for example, printing the same code on thousands of boxes and directing customers to one product instruction page. Because ${SITE.name} creates static QR codes, the destination address is stored directly in the code and continues to open that address as long as it remains available.`,
+      "If you update the information on your website while keeping the same URL, the printed QR code will still work. However, if you change the destination address, you will need to generate and print a new QR code. For products with different models or specifications, consider creating separate destination pages and QR codes where necessary.",
+    ],
+  },
+  {
+    heading: "Where Can You Place QR Codes on Product Packaging?",
+    paragraphs: [
+      "Product boxes: place the code on a side or back panel where customers can easily find and scan it. Bottles and jars: use a flat label area that doesn't wrap too tightly around the container. Food packaging: link to additional ingredient, allergen, storage or product information, making sure all mandatory label information remains visible and compliant with applicable regulations.",
+      "Electronic products can link to setup instructions, user manuals, troubleshooting guides and warranty information. Clothing and accessories can share care instructions, material details or brand resources. Cosmetic products can link to usage guidance, ingredients and customer support.",
     ],
   },
 ];
@@ -44,19 +60,31 @@ const SECTIONS: SeoSection[] = [
 const FAQ: [string, string][] = [
   [
     "What should a product packaging QR code link to?",
-    "Something the label itself can't do well: setup instructions, a how-to video, warranty registration, or a link to leave a review.",
+    "It can link to product instructions, demonstration videos, warranty registration forms, ingredient details, customer support pages or review pages. Choose information that helps customers understand or use the product.",
   ],
   [
-    "How small can the code be on packaging?",
-    "About 1.5–2 cm (0.6–0.8 inch) across is a safe minimum. Always test a printed sample at the real size and material before a full production run.",
+    "How small can a QR code be on packaging?",
+    "Around 1.5–2 cm wide can be a starting point for some packaging designs. However, the ideal size depends on the encoded information, printing quality and scanning conditions. Always test a physical sample before mass production.",
   ],
   [
-    "Does the code need to be bigger on curved packaging like bottles?",
-    "Yes, usually. Keep it on the flattest part of the package, and size it up a little since curvature distorts the pattern.",
+    "Does a QR code need to be bigger on curved packaging like bottles?",
+    "It may need a larger or differently positioned print area. Strong curves can distort the QR pattern, making it harder to scan. Whenever possible, place the code on a flatter section and test it on the actual container.",
   ],
   [
-    "Can I reuse the same code across my whole product line?",
-    "You can if every unit should point to the same page. If each product needs its own page, generate a separate code for each one.",
+    "Can I reuse the same QR code across my whole product line?",
+    "Yes, if every product uses the same destination page and information. If different products need different instructions or specifications, create separate QR codes for their respective pages.",
+  ],
+  [
+    "Can I change the link after printing the QR code?",
+    "A static QR code cannot have its encoded destination URL changed after creation. However, if you control the webpage linked by the code, you can update its content while keeping the same URL.",
+  ],
+  [
+    "Do product packaging QR codes expire?",
+    "The static QR code itself does not have an automatic expiry date. It will continue to work as long as the encoded destination is active and accessible.",
+  ],
+  [
+    "Can I add my company logo to a product QR code?",
+    `${SITE.name} provides an optional logo upload feature. If you add a logo, keep it small enough not to interfere with scanning and test the final downloaded code before printing.`,
   ],
 ];
 
@@ -65,7 +93,7 @@ function Page() {
     <SeoPage
       path="/qr-codes-for-product-packaging"
       h1="QR Codes for Product Packaging & Labels"
-      intro="Link packaging to setup instructions, a how-to video, warranty registration or reviews. Free, print-ready, and built to survive handling."
+      intro="Give customers more information about your products with a simple QR code — product instructions, demonstration videos, warranty registration, ingredient information or customer support, without searching for it manually."
       initialType="url"
       sections={SECTIONS}
       faq={FAQ}

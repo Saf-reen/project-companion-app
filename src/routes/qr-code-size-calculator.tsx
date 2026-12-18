@@ -4,9 +4,9 @@ import { SeoPage, type SeoSection } from "@/components/seo/SeoPage";
 import { SITE } from "@/config/config";
 import { pageMeta } from "@/lib/seo";
 
-const TITLE = `Free QR Code Size Calculator — What Size Should a QR Code Be? | ${SITE.name}`;
+const TITLE = `Free QR Code Size Calculator Online | ${SITE.name}`;
 const DESC =
-  "Work out what size your QR code should be printed at, based on how far away people will scan it, using the common one-tenth-of-distance rule.";
+  "Calculate the ideal QR code print size based on scanning distance. Get quick recommendations for business cards, posters, banners and more.";
 
 export const Route = createFileRoute("/qr-code-size-calculator")({
   head: () => pageMeta("/qr-code-size-calculator", TITLE, DESC),
@@ -15,23 +15,24 @@ export const Route = createFileRoute("/qr-code-size-calculator")({
 
 const SECTIONS: SeoSection[] = [
   {
-    heading: "The one-tenth rule",
+    heading: "The One-Tenth Rule: A Simple Way to Estimate QR Code Size",
     paragraphs: [
-      "A common rule of thumb for printed QR codes is that each side of the code should be at least one tenth of the distance people will scan it from. A code meant to be scanned from 2 meters away should be at least 20 cm per side; one on a business card, scanned from about 20 cm, can be as small as 2 cm.",
-      "Enter your scanning distance above in whichever unit is easiest, and the calculator converts it for you.",
+      "A useful starting point when planning your QR code dimensions is the one-tenth rule: make the QR code approximately one-tenth as large as the distance from which someone will scan it. For example, a 50 cm scanning distance suggests roughly a 5 cm code, 100 cm suggests 10 cm, 200 cm suggests 20 cm, and 300 cm suggests 30 cm.",
+      "These measurements can help you plan QR codes for menus, posters, product displays and other printed materials. However, the final size may vary depending on the QR code design, printing quality, lighting and smartphone camera.",
     ],
   },
   {
-    heading: "Why distance matters more than you'd think",
+    heading: "Why Scanning Distance Matters",
     paragraphs: [
-      "A phone camera needs the whole code — including its quiet-zone margin — in frame and roughly in focus to read it. A code that's technically scannable up close can be unreadable from across a room, which is exactly the situation on posters, billboards, storefront windows and signage mounted overhead.",
-      "This rule is a starting point, not a guarantee. Low light, a cheap phone camera, low contrast, or a busy background all push the safe minimum size up. When in doubt, size up and test the actual printed code with a few different phones before committing to a large print run.",
+      "A person scanning from nearby can read a smaller design just fine, but as the distance increases, the code generally needs more space so the camera can recognize its pattern clearly. Before choosing dimensions, think about where the code will be displayed and how far away people are likely to stand — a tabletop menu has different requirements from a wall, shopfront or event banner.",
+      "Print quality, lighting, contrast, the quiet-zone margin around the code, and the scanning phone's camera can all affect scanning as well.",
     ],
   },
   {
-    heading: "After you have a size",
+    heading: "What to Do After Calculating Your QR Code Size",
     paragraphs: [
-      'Use this alongside the generator\'s own checks: the Customize panel warns about low contrast or a too-thin margin, and the live preview shows a "Ready to print" badge once the pixel size, colors and margin all look safe for printing.',
+      "Once you have an estimated size, create your QR code and check how it looks at the dimensions you plan to print. Print one sample and scan it from the distance your visitors are likely to stand, ideally with a few different smartphones.",
+      "Choose colors with good contrast, a dark pattern on a light background is generally dependable. If adding a logo, keep it small enough to avoid interfering with scanning, and leave enough clear margin around the code. Check the final print is sharp, properly sized and free from distortion before producing multiple copies.",
     ],
   },
 ];
@@ -39,15 +40,15 @@ const SECTIONS: SeoSection[] = [
 const FAQ: [string, string][] = [
   [
     "Where does the one-tenth rule come from?",
-    "It's a long-standing rule of thumb in the QR code and signage industry, not a technical limit — it balances typical phone camera resolution and focus distance against legibility.",
+    "The one-tenth rule is a commonly used practical guideline for estimating QR code dimensions based on scanning distance. It provides a starting point for planning printed codes, but it is not a universal standard — actual scanning performance depends on print quality, camera capability, lighting and QR code complexity.",
   ],
   [
-    "What if my code has a logo in the center?",
-    "Size up a little. A logo covers part of the code, and a slightly larger print keeps the remaining pattern easy for a camera to resolve from the same distance.",
+    "What if my QR code has a logo in the centre?",
+    "A logo can help your QR code match your brand identity, but it also covers part of the pattern. Keep the logo reasonably small, use an appropriate error-correction level, and always test the finished design with different smartphones before printing it in quantity.",
   ],
   [
-    "Does this account for low light or a cheap camera?",
-    "No — it's a baseline. In poor lighting, or for prints people will scan with older phones, use a size noticeably larger than the calculator suggests.",
+    "Does the calculator account for low light or a low-quality camera?",
+    "The calculator estimates size based on scanning distance only — it does not measure lighting conditions or smartphone camera quality. If the code will be used in a dimly lit area or scanned from a longer distance, consider testing a slightly larger version under the actual conditions.",
   ],
 ];
 
@@ -56,7 +57,7 @@ function Page() {
     <SeoPage
       path="/qr-code-size-calculator"
       h1="Free QR Code Size Calculator"
-      intro="Enter how far away people will scan from, and get a recommended print size using the common one-tenth-of-distance rule."
+      intro="Choosing the right size for a QR code is important if you want people to scan it without difficulty. Enter your expected scanning distance and get a recommended QR code size in seconds."
       tool={<SizeCalculator />}
       sections={SECTIONS}
       faq={FAQ}

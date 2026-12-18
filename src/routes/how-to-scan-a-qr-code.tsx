@@ -3,9 +3,9 @@ import { SeoPage, type SeoSection } from "@/components/seo/SeoPage";
 import { SITE } from "@/config/config";
 import { pageMeta } from "@/lib/seo";
 
-const TITLE = `How to Scan a QR Code on iPhone and Android | ${SITE.name}`;
+const TITLE = `How to Scan a QR Code on iPhone & Android | ${SITE.name}`;
 const DESC =
-  "Step-by-step help for scanning a QR code with an iPhone or Android camera, plus fixes for when a code won't scan.";
+  "Learn how to scan QR codes on iPhone and Android, scan codes from photos or screenshots, fix common scanning issues and stay safe online.";
 
 export const Route = createFileRoute("/how-to-scan-a-qr-code")({
   head: () => pageMeta("/how-to-scan-a-qr-code", TITLE, DESC),
@@ -14,34 +14,38 @@ export const Route = createFileRoute("/how-to-scan-a-qr-code")({
 
 const SECTIONS: SeoSection[] = [
   {
-    heading: "Scan a QR code on iPhone",
+    heading: "How to Scan a QR Code on iPhone",
     paragraphs: [
-      "Open the Camera app and point it at the QR code so the whole code is in view. Hold the phone steady for a moment. A banner appears at the top of the screen showing where the code leads. Tap the banner to open it.",
+      "Most modern iPhones can recognize QR codes through the built-in Camera app. Open the Camera app, point it towards the QR code, and make sure the entire code is visible inside the frame. Hold your phone steady and wait for the notification banner to appear, then tap the banner to open the website or view the information linked to the code.",
+      "If your iPhone does not recognize the code, check whether QR code scanning is enabled under Settings → Camera → Scan QR Codes. You can also try adjusting the distance between your phone and the code to help the camera focus.",
     ],
   },
   {
-    heading: "Scan a QR code on Android",
+    heading: "How to Scan a QR Code on Android",
     paragraphs: [
-      "Most Android phones from recent years scan codes straight from the Camera app: open it, point it at the code and tap the link that appears. If nothing happens, look for a Scan QR codes setting in the camera settings, or use Google Lens, which is part of the Google app on most phones.",
+      "Many recent Android smartphones can scan QR codes directly through their default Camera app, though exact options may differ by manufacturer and software version. Open the Camera app, point it towards the code, keep it clearly visible on screen, and tap the link or notification that appears to continue.",
+      'If your camera does not detect the code, check the camera settings for an option such as "Scan QR Codes." You can also use Google Lens: open it through the Google app or your phone\'s supported camera interface, point it towards the code and select the result displayed on screen.',
     ],
   },
   {
-    heading: "Scan a QR code from a screenshot or photo",
+    heading: "How to Scan a QR Code from a Screenshot or Photo",
     paragraphs: [
-      "If the code is on your screen, you can't point a camera at it. On many recent iPhones, open the picture in Photos and tap the code that is recognized. On Android, open the image in Google Lens. A second phone or a printed copy also works.",
+      "Sometimes a QR code arrives through WhatsApp, email or a social media post, or you may have saved it as an image — you don't need another phone to scan it. On iPhone, open the Photos app, find the picture, tap the recognized QR code or use the available image recognition option, then select the displayed link or action.",
+      "On Android, open the image containing the QR code, launch Google Lens from the Google app, Google Photos or another supported option, select the saved image if needed, and tap the result once Lens identifies the code. If your phone doesn't support scanning directly from a saved image, display the picture on another device and scan it with your phone's camera.",
     ],
   },
   {
-    heading: "If a QR code won't scan",
+    heading: "What to Do When a QR Code Won't Scan",
     paragraphs: [
-      "Check the light first, and avoid glare or shadows across the code. Move closer or further away until it is sharp, and wipe your camera lens. Codes that are very small, blurry or low in contrast can be hard to read, and some codes with light patterns on a dark background don't work in every app.",
-      "If you made the code yourself, print it larger, use dark colors on a light background and leave a clear margin around it.",
+      "A QR code may sometimes fail to scan even when your camera is working properly — the problem could be related to image quality, lighting, size or printing. Improve the lighting and avoid shadows, adjust the distance until the camera focuses properly, clean the camera lens, and check the print quality for blur, stretching or damage.",
+      "Look for clear contrast between the QR pattern and its background, and check that there's a clear margin around the edges. If the Camera app doesn't work, try Google Lens or a compatible QR code reader. If you created the code yourself, consider generating a sharper version with suitable dimensions — our QR Code Size Calculator can help estimate an appropriate print size based on scanning distance.",
     ],
   },
   {
-    heading: "Stay safe when you scan",
+    heading: "Stay Safe When Scanning QR Codes",
     paragraphs: [
-      "Look at the web address shown before you open it, because a code can lead anywhere. Our guide on QR code safety explains what to check.",
+      "Scanning a QR code is convenient, but it's important to check where it takes you before opening a link — a code can direct you to a genuine website, a payment page or an unfamiliar destination. Check the web address before opening it, avoid entering passwords or payment details on sites you don't trust, and be careful with codes displayed on unfamiliar posters, stickers or public surfaces.",
+      "Don't download unknown files or applications simply because a QR code asks you to, and verify recipient details before making a payment from a QR code. Read our guide on QR Code Safety to learn more about using QR codes carefully.",
     ],
   },
 ];
@@ -49,15 +53,23 @@ const SECTIONS: SeoSection[] = [
 const FAQ: [string, string][] = [
   [
     "Do I need a special app to scan QR codes?",
-    "Usually not. The camera app on recent iPhones and Android phones reads QR codes.",
+    "Usually, no. Most modern iPhones and many Android phones can scan QR codes using their built-in Camera app. If your device does not support this feature, you can try Google Lens or a trusted QR code scanning application.",
   ],
   [
-    "Does scanning use data?",
-    "The scan itself doesn't. Opening the link it contains uses data like any other web page.",
+    "Does scanning a QR code use mobile data?",
+    "Scanning the QR pattern itself generally does not require an internet connection. However, if the code contains a website link or another online service, your phone will need an internet connection to access that content. Some QR codes, such as those containing plain text or Wi-Fi details, can provide information without opening a website.",
   ],
   [
     "Can I scan a QR code on a computer?",
-    "A webcam can't point at a code the way a phone can, so the easiest way is to scan with your phone and open the link there.",
+    "Yes, you can scan a QR code using a computer if it has a compatible webcam and QR scanning software or a browser-based reader. Another simple option is to upload the saved QR code image to a trusted online QR reader.",
+  ],
+  [
+    "Can I scan a QR code from my phone screen?",
+    "Yes. You can often open the saved QR code image using Google Lens on Android or the Photos app on supported iPhones, letting your phone recognize a code without needing a second device.",
+  ],
+  [
+    "Why does my phone camera not recognize a QR code?",
+    "Your camera may struggle to recognize a code if it is too small, blurry, damaged or displayed in poor lighting. Try cleaning the camera lens, improving the light, adjusting the distance or using another scanning option.",
   ],
 ];
 
@@ -66,7 +78,7 @@ function Page() {
     <SeoPage
       path="/how-to-scan-a-qr-code"
       h1="How to Scan a QR Code on iPhone and Android"
-      intro="Scanning a QR code takes a few seconds with the camera already on your phone. Here is how, and what to do when it doesn't work."
+      intro="QR codes make it easy to open websites, view menus, connect to Wi-Fi networks and access information without typing anything manually. You can scan most codes directly with your smartphone camera, with usually no need to install another application."
       sections={SECTIONS}
       faq={FAQ}
     />
