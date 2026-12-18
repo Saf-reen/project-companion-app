@@ -1,15 +1,17 @@
 import { Link } from "@tanstack/react-router";
-import { AD_SLOTS } from "@/config/config";
+import { AD_SLOTS, ADSENSE_SLOTS } from "@/config/config";
 import { cn } from "@/lib/utils";
+import { AdSenseUnit } from "./AdSenseUnit";
 
 /**
- * A static advertising placement. Shows a configured advertiser image/link
- * (see AD_SLOTS in config.ts) once onboarded, or an "Advertise here" prompt
- * otherwise. No ad server, no scripts, no tracking — just a static image
- * and link swapped in by editing config.
+ * An advertising placement. Shows a direct-sold advertiser image/link (see
+ * AD_SLOTS in config.ts) if one is configured, otherwise a real Google
+ * AdSense ad unit if one is configured for this slot (see ADSENSE_SLOTS),
+ * otherwise an "Advertise here" prompt.
  */
 export function AdSlot({ slot, className }: { slot: string; className?: string }) {
   const ad = AD_SLOTS[slot];
+  const adsenseSlot = ADSENSE_SLOTS[slot];
 
   if (ad?.imageUrl) {
     return (
@@ -27,6 +29,10 @@ export function AdSlot({ slot, className }: { slot: string; className?: string }
         />
       </a>
     );
+  }
+
+  if (adsenseSlot) {
+    return <AdSenseUnit adSlot={adsenseSlot} className={className} />;
   }
 
   return (

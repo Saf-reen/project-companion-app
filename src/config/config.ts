@@ -61,6 +61,24 @@ export interface AdSlotContent {
  */
 export const AD_SLOTS: Record<string, AdSlotContent> = {};
 
+/** Google AdSense publisher id, matching the loader script in index.html. */
+export const ADSENSE_CLIENT = "ca-pub-2143325402459061";
+
+/**
+ * Real Google AdSense ad unit slot IDs, keyed by our internal AdSlot slot
+ * name (see the call sites of <AdSlot slot="..." />). To turn a placement
+ * into a real AdSense ad:
+ *   1. In the AdSense dashboard, go to Ads > By ad unit > Display ads and
+ *      create an ad unit for the placement.
+ *   2. Copy its numeric data-ad-slot value and paste it here under the
+ *      matching key, e.g. "home-below-generator": "1234567890".
+ * A slot left out here falls back to a direct-sold ad (AD_SLOTS above) or
+ * the "advertise with us" placeholder — so "advertise-example" on the
+ * /advertise page is deliberately never listed here, since it exists to
+ * show prospective advertisers what an empty slot looks like.
+ */
+export const ADSENSE_SLOTS: Record<string, string> = {};
+
 export const DEFAULT_QR_OPTIONS: QrOptions = {
   foreground: "#0f172a",
   background: "#ffffff",

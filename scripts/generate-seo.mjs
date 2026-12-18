@@ -25,7 +25,8 @@ if (!process.env.SITE_URL && !process.env.VITE_SITE_URL) {
   );
 }
 
-// Keep in sync with the routes in src/routes/ (excluding __root).
+// Keep in sync with the routes in src/routes/ (excluding __root), and with
+// the copy of this list in scripts/submit-indexnow.mjs.
 const ROUTES = [
   "/",
   "/link-to-qr-code-generator",

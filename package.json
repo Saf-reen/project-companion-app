@@ -9,6 +9,7 @@
   "scripts": {
     "dev": "vite",
     "seo": "node scripts/generate-seo.mjs",
+    "indexnow": "node scripts/submit-indexnow.mjs",
     "build": "node scripts/generate-seo.mjs && vite build",
     "build:dev": "node scripts/generate-seo.mjs && vite build --mode development",
     "preview": "vite preview",
